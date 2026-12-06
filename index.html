@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>kentop.sports · Quản Lý Sự Nghiệp Bóng Đá, Bóng Rổ & Esports</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. GLOBAL HEADER -->
+  <header class="kaiser-header">
+    <div class="kaiser-logo-badge" onclick="app.showHomeIntro()" title="Về trang chủ giới thiệu">
+      <svg class="kentop-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kentopGoldGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FDE047"/>
+            <stop offset="50%" stop-color="#F5B041"/>
+            <stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4L56 14V31C56 46 45.5 56.5 32 60C18.5 56.5 8 46 8 31V14L32 4Z" fill="#101624" stroke="url(#kentopGoldGrad)" stroke-width="3.5"/>
+        <path d="M23 19V45M23 32L39 19M27 30L41 45" stroke="url(#kentopGoldGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="46" cy="18" r="3" fill="#38BDF8"/>
+      </svg>
+      <div class="kaiser-brand" id="brandLogoText">kentop<span class="brand-accent">.sports</span></div>
+      <span class="kaiser-ver-tag">PRO MULTI-SPORT</span>
+    </div>
+
+    <div class="header-utils">
+      <button class="btn-kaiser" style="padding:5px 12px; font-size:12px;" onclick="app.showHomeIntro()">🏠 Giới thiệu</button>
+      <div id="topClubHeaderPill" style="display:none; align-items:center; gap:8px;">
+        <span class="badge-pos pos-MF" id="topClubBadge">MCI</span>
+        <span style="font-weight:800;" id="topClubTitle">Manchester Blue</span>
+        <span style="color:var(--accent-gold); font-weight:800;" id="topBudgetText">$240M</span>
+        <button class="btn-kaiser" style="padding:5px 10px; font-size:12px;" onclick="app.resetAll()">🔄 Đổi Bộ Môn</button>
+      </div>
+      <button class="btn-kaiser" style="padding:5px 10px; font-size:12px;" onclick="app.toggleSound()" id="soundToggleBtn">🔊 Âm thanh: Bật</button>
+      <span style="color:var(--text-dim);">|</span>
+      <span style="font-weight:700; color:var(--text-muted);">🇻🇳 VI</span>
+    </div>
+  </header>
+
+  <!-- 2. SEASON 38-ROUND TIMELINE STRIP -->
+  <div class="season-timeline-strip" id="seasonTimelineStrip" style="display:none;">
+    <div class="round-status-badge" id="stripRoundBadge">VÒNG ĐẤU 1 / 38</div>
+    <div class="timeline-track-wrap" id="stripTimelineTrack">
+      <!-- 38 Nodes được sinh bằng JS -->
+    </div>
+  </div>
+
+  <!-- 3. MAIN PILLS NAVIGATION -->
+  <nav class="kaiser-pill-nav" id="kaiserMainPillNav" style="display:none;">
+    <button class="kaiser-nav-pill active" data-view="dashboard" onclick="app.switchMainView('dashboard')">🏠 Trang chủ</button>
+    <button class="kaiser-nav-pill" data-view="squad" onclick="app.switchMainView('squad')">👥 Đội của bạn</button>
+    <button class="kaiser-nav-pill" data-view="tactics" onclick="app.switchMainView('tactics')">📋 Chiến thuật & Sơ đồ</button>
+    <button class="kaiser-nav-pill" data-view="transfers" onclick="app.switchMainView('transfers')">🔄 Chuyển nhượng</button>
+    <button class="kaiser-nav-pill" data-view="academy" onclick="app.switchMainView('academy')">🏛️ Học viện & Đào tạo</button>
+    <button class="kaiser-nav-pill" data-view="season" onclick="app.switchMainView('season')">🏆 Mùa giải & BXH</button>
+    <button class="kaiser-nav-pill" data-view="media" onclick="app.switchMainView('media')">🎙️ Truyền thông & Báo chí</button>
+    <button class="kaiser-nav-pill" data-view="editor" onclick="app.switchMainView('editor')">⚙️ Tùy chỉnh & Sandbox</button>
+  </nav>
+
+  <!-- 4. MAIN CONTENT CONTAINER -->
+  <main class="kaiser-container">
+
+    <!-- ==================== MÀN HÌNH 0: TRANG CHỦ GIỚI THIỆU (HOME INTRO) ==================== -->
+    <section id="view-home-intro" class="kaiser-view">
+      <div class="home-hero-banner">
+        <div class="home-hero-pill">✨ KENTOP SPORTS · NỀN TẢNG QUẢN LÝ ĐA BỘ MÔN 0 QUẢNG CÁO</div>
+        <h1 class="home-hero-title">CHINH PHỤC ĐỈNH CAO <span>HUẤN LUYỆN VIÊN</span></h1>
+        <p class="home-hero-subtitle">
+          Từ những trận cầu rực lửa 90 phút trên sân cỏ, những cú ném 3 điểm nghẹt thở tại NBA/VBA cho đến những pha giao tranh tổng Summoner's Rift — tất cả trong một tựa game quản lý chiến thuật trực quan, mượt mà và hoàn toàn miễn phí.
+        </p>
+        <div class="home-cta-group">
+          <button class="home-btn-primary" id="btnContinueCareer" style="display:none;" onclick="app.showDashboard()">▶ TIẾP TỤC SỰ NGHIỆP</button>
+          <button class="home-btn-primary" id="btnStartNewCareer" onclick="app.showClubSelection()">🚀 BẮT ĐẦU SỰ NGHIỆP MỚI</button>
+          <button class="home-btn-secondary" onclick="app.enterSportSelection('esports')">🎮 THỬ NGAY ESPORTS (LMHT)</button>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-bottom:14px;">
+        <h2 style="font-size:20px; color:#FFFFFF;">CHỌN ĐẤU TRƯỜNG CỦA BẠN</h2>
+      </div>
+
+      <div class="sport-selector-grid">
+        <div class="sport-select-card active-football" onclick="app.enterSportSelection('football')">
+          <div class="sport-card-icon">⚽</div>
+          <div class="sport-card-title">Bóng Đá (Football)</div>
+          <div class="sport-card-desc">Ngoại Hạng Anh & V-League · 11v11 · Sơ đồ & Thẻ chiến thuật</div>
+        </div>
+        <div class="sport-select-card active-basketball" onclick="app.enterSportSelection('basketball')">
+          <div class="sport-card-icon">🏀</div>
+          <div class="sport-card-title">Bóng Rổ (NBA & VBA)</div>
+          <div class="sport-card-desc">Lakers, Warriors, Saigon Heat · 5v5 · 4 Hiệp & Playoffs Top 4</div>
+        </div>
+        <div class="sport-select-card active-esports" onclick="app.enterSportSelection('esports')">
+          <div class="sport-card-icon">🎮</div>
+          <div class="sport-card-title">Esports (LMHT)</div>
+          <div class="sport-card-desc">T1, Gen.G, GAM Esports · Cấm/Chọn Ban-Pick & Summoner's Rift</div>
+        </div>
+      </div>
+
+      <div class="home-features-grid">
+        <div class="home-feature-item">
+          <div class="home-feature-icon">⚡</div>
+          <div class="home-feature-title">Động cơ Mô phỏng 2D 60 FPS</div>
+          <div class="home-feature-desc">Theo dõi từng bước di chuyển, đường chuyền, cú ném 3 điểm hay pha ăn Baron trực tiếp với tốc độ 1x, 2x, 4x.</div>
+        </div>
+        <div class="home-feature-item">
+          <div class="home-feature-icon">🧠</div>
+          <div class="home-feature-title">Chiến thuật & Cấm/Chọn</div>
+          <div class="home-feature-desc">Sơ đồ chuyên biệt cho từng môn, thẻ bài Hưng phấn và giai đoạn Ban/Pick trước trận LMHT.</div>
+        </div>
+        <div class="home-feature-item">
+          <div class="home-feature-icon">📊</div>
+          <div class="home-feature-title">Box Score & Playoffs Top 4</div>
+          <div class="home-feature-desc">Thống kê chi tiết điểm số, KDA sau trận, bảng Vua ghi điểm và vòng Playoffs tranh cúp cuối mùa.</div>
+        </div>
+        <div class="home-feature-item">
+          <div class="home-feature-icon">🏛️</div>
+          <div class="home-feature-title">Chuyển nhượng & Học viện</div>
+          <div class="home-feature-desc">Chiêu mộ cầu thủ tự do, săn thần đồng Wonderkid 95+ tiềm năng và lưu dữ liệu offline 100%.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 1: CHỌN BỘ MÔN & CÂU LẠC BỘ (LANDING) ==================== -->
+    <section id="view-club-select" class="kaiser-view" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <button class="btn-kaiser" onclick="app.showHomeIntro()">← Trang Giới Thiệu</button>
+        <div style="text-align:center; flex:1;">
+          <h1 style="font-size:28px; letter-spacing:0.5px; margin-bottom:4px;">CHỌN BỘ MÔN & CÂU LẠC BỘ</h1>
+          <p style="font-size:13px; color:var(--text-muted);">Chọn bộ môn thi đấu và đội bóng/đội tuyển để tiếp quản ngay.</p>
+        </div>
+        <div style="width:130px;"></div>
+      </div>
+
+      <!-- Sport Selector (3 Bộ Môn) -->
+      <div class="sport-selector-grid" id="sportSelectorGrid">
+        <div class="sport-select-card active-football" id="sportCardFootball" onclick="app.selectSport('football')">
+          <div class="sport-card-icon">⚽</div>
+          <div class="sport-card-title">Bóng Đá (Football)</div>
+          <div class="sport-card-desc">Ngoại Hạng Anh & V-League · 11v11 · 90 phút</div>
+        </div>
+        <div class="sport-select-card" id="sportCardBasketball" onclick="app.selectSport('basketball')">
+          <div class="sport-card-icon">🏀</div>
+          <div class="sport-card-title">Bóng Rổ (NBA & VBA)</div>
+          <div class="sport-card-desc">Lakers, Warriors, Saigon Heat · 5v5 · 4 Hiệp</div>
+        </div>
+        <div class="sport-select-card" id="sportCardEsports" onclick="app.selectSport('esports')">
+          <div class="sport-card-icon">🎮</div>
+          <div class="sport-card-title">Esports (LMHT)</div>
+          <div class="sport-card-desc">T1, Gen.G, GAM Esports · 5v5 · Summoner's Rift</div>
+        </div>
+      </div>
+
+      <!-- League Selector -->
+      <div id="leagueSelectorRow" style="display:flex; justify-content:center; gap:10px; margin-bottom:20px;">
+        <button class="btn-kaiser primary-gold" id="btnLeagueEng" onclick="app.filterSelectLeague('england_1')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anh 1 (Premier Division)</button>
+        <button class="btn-kaiser" id="btnLeagueVn" onclick="app.filterSelectLeague('vietnam_1')">🇻🇳 Việt Nam 1 (V-League)</button>
+      </div>
+
+      <!-- Clubs Grid -->
+      <div class="kaiser-card" style="background:transparent; border:none; padding:0;">
+        <div id="clubSelectionGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:16px;">
+          <!-- Render các thẻ câu lạc bộ bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 2: LỄ NHẬN CHỨC (CLUB APPOINTMENT) ==================== -->
+    <section id="view-club-appointment" class="kaiser-view" style="display:none;">
+      <div class="kaiser-card" style="max-width:750px; margin:0 auto; text-align:center; padding:32px;">
+        <div style="display:flex; justify-content:center; margin-bottom:16px;">
+          <div class="team-emblem-circle" id="appointBadge" style="width:84px; height:84px; font-size:32px; background:#1C2C5B;">MCI</div>
+        </div>
+        <h1 id="appointClubName" style="font-size:32px; margin-bottom:6px;">MANCHESTER BLUE</h1>
+        <div id="appointStadiumName" style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">Sân vận động Etihad Grounds (55,000 chỗ ngồi)</div>
+
+        <div style="background:#0F1522; border:1px solid var(--border-color); border-radius:10px; padding:16px; margin-bottom:24px;">
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; text-align:center;">
+            <div><div class="summary-label">Đánh giá chung</div><div style="font-size:24px; font-weight:900; color:var(--accent-gold);" id="appointOvr">88</div></div>
+            <div><div class="summary-label">Tấn công</div><div style="font-size:24px; font-weight:900; color:var(--accent-red);" id="appointAtt">92</div></div>
+            <div><div class="summary-label">Tuyến giữa</div><div style="font-size:24px; font-weight:900; color:var(--accent-green);" id="appointMid">90</div></div>
+            <div><div class="summary-label">Phòng ngự</div><div style="font-size:24px; font-weight:900; color:var(--accent-blue);" id="appointDef">87</div></div>
+          </div>
+        </div>
+
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:24px; line-height:1.6;">
+          Ban lãnh đạo câu lạc bộ đặt kỳ vọng cực lớn vào bạn. Bạn sẽ có toàn quyền quyết định chiến thuật, đội hình ra sân, chuyển nhượng và nâng cấp cơ sở vật chất.
+        </p>
+
+        <div style="display:flex; gap:12px; justify-content:center;">
+          <button class="btn-kaiser" onclick="app.showClubSelection()">← Quay lại chọn CLB khác</button>
+          <button class="btn-kaiser primary-gold" style="font-size:18px; padding:14px 28px;" onclick="app.confirmTakeCharge()">NHẬN CHỨC NGAY</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 3: DASHBOARD CHÍNH (COMMAND CENTER) ==================== -->
+    <section id="view-dashboard" class="kaiser-view" style="display:none;">
+      
+      <!-- SỰ KIỆN PHÒNG THAY ĐỒ & QUYẾT ĐỊNH HLV (LOCKER ROOM DILEMMA) -->
+      <div id="dashboardDilemmaBox" class="dilemma-card-box" style="display:none;"></div>
+
+      <!-- Lời khuyên của Trợ lý HLV Thầy Tư Việt Vị -->
+      <div class="assistant-coach-popup" id="coachTutorialCard">
+        <div class="coach-avatar">👨‍🏫</div>
+        <div class="coach-dialog-body">
+          <div class="coach-name">Trợ lý HLV: Thầy Tư Việt Vị</div>
+          <div class="coach-text" id="coachAdviceText">
+            "Chào mừng Sếp đã đến với phòng chỉ đạo! Vòng đấu đầu tiên luôn rất quan trọng. Em khuyên Sếp nên xem kỹ thể lực các cầu thủ và bố trí sơ đồ chiến thuật phù hợp trước khi bước vào đường hầm nhé!"
+          </div>
+        </div>
+        <button class="btn-kaiser" style="padding:6px 12px; font-size:12px;" onclick="document.getElementById('coachTutorialCard').style.display='none'">Đã hiểu</button>
+      </div>
+
+      <!-- CARD TRẬN ĐẤU TRUNG TÂM (MATCHDAY HERO CARD) -->
+      <div class="matchday-hero-box">
+        <div class="matchday-fixture-header">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="round-status-badge" style="font-size:12px;" id="heroGwBadge">VÒNG ĐẤU 1 / 38</span>
+            <span class="match-venue-pill" id="heroVenuePill">SÂN NHÀ · KHÔ RÁO</span>
+          </div>
+          <span class="tier-tag-pill contender" id="heroDifficultyPill">CÂN TÀI CÂN SỨC</span>
+        </div>
+
+        <div class="matchday-teams-clash">
+          <div class="team-clash-col">
+            <div class="team-emblem-circle" id="heroHomeBadge" style="background:#1C2C5B;">MCI</div>
+            <div class="team-clash-name" id="heroHomeName">Manchester Blue</div>
+          </div>
+          <div class="matchday-vs-divider">VS</div>
+          <div class="team-clash-col">
+            <div class="team-emblem-circle" id="heroAwayBadge" style="background:#063672;">ARS</div>
+            <div class="team-clash-name" id="heroAwayName">North London Red</div>
+          </div>
+        </div>
+
+        <!-- Dự đoán trận đấu (Pre-Match Prediction) -->
+        <div id="heroPredictionBox" class="prediction-box" style="display:none;"></div>
+
+        <!-- 3 Nút hành động trực tiếp -->
+        <div class="matchday-actions-grid">
+          <button class="btn-kaiser primary-gold" onclick="app.startLiveMatchDay()">▶ CHỈ ĐẠO TRỰC TIẾP (2D ENGINE)</button>
+          <button class="btn-kaiser green-action" onclick="app.instantSimCurrentMatch()">⚡ MÔ PHỎNG TRẬN TỚI</button>
+          <button class="btn-kaiser" onclick="app.simulateSeasonRemaining()">TỚI HẾT MÙA</button>
+        </div>
+      </div>
+
+      <!-- Grid phụ: Lịch thi đấu, Mini BXH, Tin tức -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>🏆 BẢNG XẾP HẠNG THU GỌN</span>
+            <button class="btn-kaiser" style="padding:4px 8px; font-size:11px;" onclick="app.switchMainView('season')">Xem tất cả</button>
+          </div>
+          <table class="kaiser-table" id="dashboardMiniTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>CLB</th>
+                <th>Trận</th>
+                <th>HS</th>
+                <th>Điểm</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>📰 BẢN TIN VÀ TRUYỀN THÔNG MỚI NHẤT</span>
+          </div>
+          <div id="dashboardNewsList" style="display:flex; flex-direction:column; gap:10px; max-height:280px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 4: ĐỘI CỦA BẠN (SQUAD 25 PLAYERS) ==================== -->
+    <section id="view-squad" class="kaiser-view" style="display:none;">
+      <div class="kaiser-card">
+        <div class="kaiser-card-h">
+          <span>👥 DANH SÁCH 25 CẦU THỦ CÂU LẠC BỘ</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-kaiser primary-gold" style="font-size:12px; padding:6px 12px;" onclick="app.autoPickSquad()">⚡ TỰ ĐỘNG XẾP 11 NGƯỜI MẠNH NHẤT</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="kaiser-table" id="fullSquadTable">
+            <thead>
+              <tr>
+                <th>Số</th>
+                <th>Vị trí</th>
+                <th>Tên Cầu Thủ</th>
+                <th>OVR</th>
+                <th>Tuổi</th>
+                <th>Quốc gia</th>
+                <th>Lương/Tuần</th>
+                <th>Thể lực</th>
+                <th>Phong độ</th>
+                <th>Đặc tính</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 5: CHIẾN THUẬT & SƠ ĐỒ 2D ==================== -->
+    <section id="view-tactics" class="kaiser-view" style="display:none;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>📐 SƠ ĐỒ CHIẾN THUẬT 2D (KÉO/CLICK THAY CẦU THỦ)</span>
+            <select id="formationDropdown" class="btn-kaiser" style="font-size:12px; padding:4px 8px;" onchange="app.changeFormation(this.value)">
+              <option value="4-3-3">4-3-3 Tấn công áp đảo</option>
+              <option value="4-2-3-1">4-2-3-1 Hiện đại cân bằng</option>
+              <option value="4-4-2">4-4-2 Cổ điển vững chắc</option>
+              <option value="3-5-2">3-5-2 Kiểm soát trung tuyến</option>
+              <option value="5-3-2">5-3-2 Tử thủ phản công</option>
+            </select>
+          </div>
+
+          <!-- Sân cỏ 2D chiến thuật -->
+          <div class="tactics-2d-pitch" id="tacticsPitch2D"></div>
+        </div>
+
+        <div class="kaiser-card" id="tactics3PhaseCard">
+          <div class="kaiser-card-h">
+            <span>⚙️ 3 GIAI ĐOẠN CHIẾN THUẬT NÂNG CAO</span>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="summary-label" style="margin-bottom:6px;">1. KHI CÓ BÓNG (TẤN CÔNG)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">Nhịp độ trận đấu</label>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:6px;">
+                  <option>Cực nhanh & trực diện</option>
+                  <option selected>Tiêu chuẩn cân bằng</option>
+                  <option>Kiểm soát kiên nhẫn</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">Lối chuyền bóng</label>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:6px;">
+                  <option selected>Chuyền ngắn Tiki-Taka</option>
+                  <option>Hỗn hợp linh hoạt</option>
+                  <option>Phất dài vượt tuyến</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="summary-label" style="margin-bottom:6px;">2. CHUYỂN TRẠNG THÁI (TRANSITION)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">Khi mất bóng</label>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:6px;">
+                  <option selected>Phản công áp sát tức thì (Counter-press)</option>
+                  <option>Lùi sâu giữ cự ly</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">Khi đoạt được bóng</label>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:6px;">
+                  <option selected>Phản công thần tốc</option>
+                  <option>Giữ nhịp kiểm soát</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="summary-label" style="margin-bottom:6px;">3. KHI KHÔNG CÓ BÓNG (PHÒNG NGỰ)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">Cường độ áp sát (Pressing)</label>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:6px;">
+                  <option selected>Áp sát rát toàn sân (Gegenpressing)</option>
+                  <option>Vừa phải</option>
+                  <option>Thủ chặt nửa sân</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">Hàng phòng ngự</label>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:6px;">
+                  <option selected>Dâng cao bẫy việt vị</option>
+                  <option>Cự ly tiêu chuẩn</option>
+                  <option>Lùi sâu đổ bê tông</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 6: TRẬN ĐẤU TRỰC TIẾP (LIVE 2D MATCHDAY) ==================== -->
+    <section id="view-match" class="kaiser-view" style="display:none;">
+      <div class="match-engine-wrap">
+        <div class="match-engine-scoreboard">
+          <div style="display:flex; align-items:center; gap:12px; width:40%;">
+            <div class="team-emblem-circle" id="liveHomeBadge" style="width:48px; height:48px; font-size:18px;">MCI</div>
+            <div style="font-family:var(--font-display); font-size:22px; font-weight:900;" id="liveHomeName">Manchester Blue</div>
+          </div>
+
+          <div style="text-align:center;">
+            <div class="match-clock-num" id="liveMatchClock">0'</div>
+            <div class="score-display-box" id="liveScoreBox">0 - 0</div>
+            <div style="font-size:12px; color:var(--text-muted);" id="liveMatchXG">xG: 0.00 - 0.00</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; justify-content:flex-end; width:40%;">
+            <div style="font-family:var(--font-display); font-size:22px; font-weight:900;" id="liveAwayName">North London Red</div>
+            <div class="team-emblem-circle" id="liveAwayBadge" style="width:48px; height:48px; font-size:18px; background:#EF0107;">ARS</div>
+          </div>
+        </div>
+
+        <!-- 2D Canvas Sân Cỏ 60 FPS -->
+        <canvas id="kaiserCanvasPitch" width="800" height="480"></canvas>
+
+        <!-- Lối chơi mới: Thanh Hưng Phấn (Momentum Bar) -->
+        <div class="momentum-hud-bar">
+          <span style="font-family:var(--font-display); font-size:14px; font-weight:900; color:var(--accent-gold); white-space:nowrap;">⚡ HƯNG PHẤN: <span id="liveMomentumText">35%</span></span>
+          <div class="momentum-meter-track">
+            <div class="momentum-meter-fill" id="liveMomentumFill" style="width:35%;"></div>
+          </div>
+          <span style="font-size:11px; color:var(--text-muted); white-space:nowrap;">(+0.8%/phút)</span>
+        </div>
+
+        <!-- 4 Thẻ Bài Thế Trận Trực Tiếp (Tactical Momentum Cards) -->
+        <div class="tactical-cards-container">
+          <button class="tactical-card-btn" id="btnCardTikitaka" onclick="app.useTacticalCard('tikitaka')">
+            <div class="tactical-card-title"><span>⚡ Tiki-Taka Overload</span> <span class="tactical-card-cost">35%</span></div>
+            <div class="tactical-card-desc">Tăng kiểm soát bóng & mở khóa đường chuyền sắc lẹm (15 phút).</div>
+          </button>
+          <button class="tactical-card-btn" id="btnCardGegenpress" onclick="app.useTacticalCard('gegenpress')">
+            <div class="tactical-card-title"><span>🎯 Gegenpress Thần Tốc</span> <span class="tactical-card-cost">40%</span></div>
+            <div class="tactical-card-desc">Cướp bóng tầm cao và tung ngay cú sút xG cao tức thì!</div>
+          </button>
+          <button class="tactical-card-btn" id="btnCardCatenaccio" onclick="app.useTacticalCard('catenaccio')">
+            <div class="tactical-card-title"><span>🛡️ Bê Tông Catenaccio</span> <span class="tactical-card-cost">30%</span></div>
+            <div class="tactical-card-desc">Giảm 80% độ nguy hiểm đòn tấn công đối thủ (15 phút).</div>
+          </button>
+          <button class="tactical-card-btn" id="btnCardFergie" onclick="app.useTacticalCard('fergietime')">
+            <div class="tactical-card-title"><span>🔥 Bàn Tay Vàng Fergie</span> <span class="tactical-card-cost">50% (Phút 70+)</span></div>
+            <div class="tactical-card-desc">Tấn công quật khởi, siêu tăng sát thương dứt điểm cuối trận!</div>
+          </button>
+        </div>
+
+        <!-- Touchline Shouts Bar (Chỉ đạo ngoài sân) -->
+        <div class="touchline-shouts-bar" style="margin-top:10px;">
+          <span style="font-size:12px; font-weight:700; color:var(--text-muted); align-self:center;">TIẾNG HÉT:</span>
+          <button class="btn-kaiser" style="padding:6px 12px; font-size:12px;" onclick="app.sendTouchlineShout('push')">🔥 Tiến Lên!</button>
+          <button class="btn-kaiser" style="padding:6px 12px; font-size:12px;" onclick="app.sendTouchlineShout('focus')">🛡️ Tập Trung!</button>
+          <button class="btn-kaiser" style="padding:6px 12px; font-size:12px;" onclick="app.sendTouchlineShout('praise')">👏 Khen Ngợi!</button>
+          <button class="btn-kaiser" style="padding:6px 12px; font-size:12px;" onclick="app.sendTouchlineShout('demand')">⚡ Đòi Hỏi Thêm!</button>
+          <button class="btn-kaiser green-action" style="padding:6px 12px; font-size:12px;" onclick="app.openSubDrawer()">🔄 Thay Người</button>
+          <button class="btn-kaiser" id="btnMatchPause" style="padding:6px 12px; font-size:12px;" onclick="app.togglePauseMatch()">⏸ Tạm Dừng</button>
+          <button class="btn-kaiser primary-gold" id="btnSpeed1x" style="padding:6px 10px; font-size:12px;" onclick="app.setMatchSpeed(1, this)">1x</button>
+          <button class="btn-kaiser" id="btnSpeed2x" style="padding:6px 10px; font-size:12px;" onclick="app.setMatchSpeed(2, this)">2x</button>
+          <button class="btn-kaiser" id="btnSpeed4x" style="padding:6px 10px; font-size:12px;" onclick="app.setMatchSpeed(4, this)">4x</button>
+          <button class="btn-kaiser primary-gold" style="padding:6px 12px; font-size:12px;" onclick="app.instantEndLiveMatch()">⏩ Tới Kết Quả</button>
+        </div>
+      </div>
+
+      <!-- Live Commentary Feed -->
+      <div class="kaiser-card">
+        <div class="kaiser-card-h">
+          <span>🎙️ DIỄN BIẾN TRẬN ĐẤU TRỰC TIẾP</span>
+        </div>
+        <div id="liveMatchCommentaryFeed" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;">
+          <div style="padding:10px; background:#161D2B; border-radius:6px; font-size:13px;">Trận đấu chuẩn bị bắt đầu...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 7: BÁO CÁO SAU TRẬN (POST MATCH REPORT) ==================== -->
+    <section id="view-post-match" class="kaiser-view" style="display:none;">
+      <div class="kaiser-card" style="text-align:center; padding:32px;">
+        <h2 style="font-size:28px; margin-bottom:6px;">HẾT GIỜ - KẾT QUẢ CHUNG CUỘC</h2>
+        <div style="font-family:var(--font-display); font-size:54px; font-weight:900; color:var(--accent-gold); margin-bottom:12px;" id="postFinalScore">2 - 1</div>
+        <div style="font-size:14px; color:var(--text-muted); margin-bottom:20px;" id="postFinalXG">Bàn thắng kỳ vọng xG: 2.14 - 1.05</div>
+
+        <div style="background:#0F1522; border:1px solid var(--border-color); border-radius:10px; padding:16px; max-width:500px; margin:0 auto 20px auto;">
+          <div style="display:flex; justify-content:space-around;">
+            <div><div class="summary-label">Cầu thủ xuất sắc nhất (MOTM)</div><div style="font-size:18px; font-weight:900; color:var(--accent-gold);" id="postMotmName">Ngôi sao ⭐</div></div>
+            <div><div class="summary-label">Điểm số</div><div style="font-size:18px; font-weight:900; color:var(--accent-green);" id="postMotmRating">9.2 / 10</div></div>
+          </div>
+        </div>
+
+        <div id="postMatchBoxScore" style="max-width:760px; margin:0 auto 24px auto; text-align:left;"></div>
+
+        <button class="btn-kaiser primary-gold" style="font-size:16px; padding:12px 24px;" onclick="app.closePostMatchReport()">TIẾP TỤC ĐẾN HỌP BÁO & VÒNG KẾ TIẾP →</button>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 8: THỊ TRƯỜNG CHUYỂN NHƯỢNG (TRANSFER HUB) ==================== -->
+    <section id="view-transfers" class="kaiser-view" style="display:none;">
+      <!-- Sub-tabs -->
+      <div class="transfer-subnav-pills">
+        <button class="transfer-subnav-btn active" id="btnTabFree" onclick="app.switchTransferTab('free')">⭐ Cầu Thủ Tự Do ($0 Phí)</button>
+        <button class="transfer-subnav-btn" id="btnTabScout" onclick="app.switchTransferTab('scout')">🔍 Do Thám & Chiêu Mộ Từ CLB Khác</button>
+        <button class="transfer-subnav-btn" id="btnTabSell" onclick="app.switchTransferTab('sell')">💼 Bán Cầu Thủ Trong Đội</button>
+        <button class="transfer-subnav-btn" id="btnTabHist" onclick="app.switchTransferTab('hist')">📜 Lịch Sử Chuyển Nhượng</button>
+      </div>
+
+      <!-- Thanh công cụ tìm kiếm và lọc -->
+      <div class="kaiser-card" id="transferFiltersCard" style="padding:14px; margin-bottom:16px;">
+        <div class="transfer-filter-row">
+          <input type="text" id="transferSearchInput" class="btn-kaiser" style="flex:1; min-width:200px; text-align:left; font-size:13px;" placeholder="🔍 Tìm kiếm theo tên cầu thủ..." oninput="app.filterTransfers()">
+          <select id="transferPosFilter" class="btn-kaiser" style="font-size:13px;" onchange="app.filterTransfers()">
+            <option value="ALL">Tất cả vị trí</option>
+            <option value="GK">Thủ môn (GK)</option>
+            <option value="DF">Hậu vệ (DF)</option>
+            <option value="MF">Tiền vệ (MF)</option>
+            <option value="FW">Tiền đạo (FW)</option>
+          </select>
+          <select id="transferClubFilter" class="btn-kaiser" style="font-size:13px; display:none;" onchange="app.filterTransfers()">
+            <option value="ALL">Tất cả CLB</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Danh sách chuyển nhượng -->
+      <div id="transferListContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px;"></div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 9: HỌC VIỆN & ĐÀO TẠO (ACADEMY & TRAINING) ==================== -->
+    <section id="view-academy" class="kaiser-view" style="display:none;">
+      <div class="kaiser-card" style="margin-bottom:20px;">
+        <div class="kaiser-card-h">
+          <span>🏛️ TRUNG TÂM HUẤN LUYỆN & HỌC VIỆN BÓNG ĐÁ TRẺ</span>
+          <span class="round-status-badge" id="academySessionsLeftBadge">LƯỢT TẬP TUẦN NÀY: 3 / 3</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">
+          Nâng cao chất lượng đội hình thông qua các giáo án huấn luyện chuyên sâu và săn lùng các mầm non tương lai từ lò đào tạo trẻ toàn cầu.
+        </p>
+
+        <!-- 3 Giáo án tập luyện -->
+        <div class="training-cards-grid">
+          <div class="training-drill-box">
+            <div>
+              <div style="font-size:32px; margin-bottom:8px;">🏃</div>
+              <h3 style="font-size:18px; margin-bottom:4px; color:var(--accent-green);">Hồi Phục Thể Lực</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Tập nhẹ thả lỏng, vật lý trị liệu và ngâm đá. Hồi phục ngay <b>+15% thể lực</b> cho toàn bộ 25 cầu thủ.</p>
+            </div>
+            <button class="btn-kaiser green-action" onclick="app.executeTraining('fitness')">Thực Hiện Bài Tập (1 Lượt)</button>
+          </div>
+
+          <div class="training-drill-box">
+            <div>
+              <div style="font-size:32px; margin-bottom:8px;">🎯</div>
+              <h3 style="font-size:18px; margin-bottom:4px; color:var(--accent-red);">Chiến Thuật Tấn Công</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Tập dứt điểm góc hẹp và chuyền bóng 1 chạm Tiki-taka. Tăng vĩnh viễn <b>+1 Sút bóng (SHO) & Chuyền bóng (PAS)</b> cho hàng công.</p>
+            </div>
+            <button class="btn-kaiser" style="border-color:var(--accent-red); color:var(--accent-red);" onclick="app.executeTraining('attack')">Thực Hiện Bài Tập (1 Lượt)</button>
+          </div>
+
+          <div class="training-drill-box">
+            <div>
+              <div style="font-size:32px; margin-bottom:8px;">🛡️</div>
+              <h3 style="font-size:18px; margin-bottom:4px; color:var(--accent-blue);">Bọc Lót Phòng Ngự</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Rèn luyện cự ly bọc lót, tranh chấp không chiến và tắc bóng. Tăng vĩnh viễn <b>+1 Phòng ngự (DEF) & Thể chất (PHY)</b> cho hàng thủ.</p>
+            </div>
+            <button class="btn-kaiser" style="border-color:var(--accent-blue); color:var(--accent-blue);" onclick="app.executeTraining('defense')">Thực Hiện Bài Tập (1 Lượt)</button>
+          </div>
+        </div>
+
+        <!-- Wonderkid Scout Hero Card -->
+        <div class="wonderkid-scout-card">
+          <span class="wonderkid-badge-sparkle">⭐ HỌC VIỆN TRẺ KENTOP ACADEMY</span>
+          <h2 style="font-size:26px; color:var(--accent-gold); margin-bottom:6px;">TUYỂN MỘ THẦN ĐỒNG THẾ GIỚI</h2>
+          <p style="font-size:13px; color:#cbd5e1; max-width:650px; margin:0 auto 16px auto; line-height:1.6;">
+            Cử đội ngũ săn đầu người danh tiếng đi khắp thế giới tìm kiếm một "viên ngọc thô" 16-19 tuổi với tiềm năng phát triển OVR 92 - 96 để đôn thẳng lên đội 1 thi đấu.
+          </p>
+          <div style="display:flex; justify-content:center; gap:16px; align-items:center; flex-wrap:wrap;">
+            <div style="font-size:14px; color:var(--text-muted);">Chi phí ký hợp đồng: <b style="color:var(--accent-gold);">$5,000,000</b></div>
+            <button class="btn-kaiser primary-gold" style="font-size:15px; padding:10px 24px;" onclick="app.executePromoteWonderkid()">✨ Tuyển Mộ Thần Đồng Ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Xây Dựng & Nâng Cấp Cơ Sở Vật Chất (5 Hạng Mục) -->
+      <div class="kaiser-card" id="academyBuildingsSection">
+        <div class="kaiser-card-h">
+          <span>🏗️ XÂY DỰNG & NÂNG CẤP CƠ SỞ VẬT CHẤT (CẤP 1 - 10)</span>
+          <span class="unlimited-badge">SINH LỜI HÀNG TUẦN</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted);">Đầu tư hạ tầng giúp tăng doanh thu vé/thương mại mỗi tuần, giảm chấn thương và tăng tỷ lệ ra lò siêu sao.</p>
+        <div id="academyBuildingsGrid" class="building-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 10: MÙA GIẢI, BXH & TÀI CHÍNH ==================== -->
+    <section id="view-season" class="kaiser-view" style="display:none;">
+      <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:20px;">
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>🏆 BẢNG XẾP HẠNG 38 VÒNG ĐẤU</span>
+          </div>
+          <table class="kaiser-table" id="fullLeagueTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>CLB</th>
+                <th>ST</th>
+                <th>T</th>
+                <th>H</th>
+                <th>B</th>
+                <th>BT</th>
+                <th>BB</th>
+                <th>HS</th>
+                <th>Điểm</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>💰 TÀI CHÍNH & NHÀ TÀI TRỢ</span>
+          </div>
+          <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Nhà tài trợ áo đấu chính:</div>
+          <div style="background:#101726; border:1px solid var(--border-bright); border-radius:8px; padding:14px; margin-bottom:16px;">
+            <div style="font-weight:900; font-size:16px; color:var(--accent-gold);" id="sponsorName">Fly Emirates Airlines</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Doanh thu tài trợ: <b style="color:#fff;" id="sponsorWeekly">+$1,800,000 / tuần</b></div>
+          </div>
+
+          <div class="kaiser-card-h" style="margin-top:20px;"><span>🏟️ NÂNG CẤP CƠ SỞ VẬT CHẤT</span></div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#101726; padding:10px; border-radius:6px;">
+              <div>
+                <b id="facStadiumText">Sân vận động (Cấp 4)</b>
+                <div style="font-size:11px; color:var(--text-muted);">+5,000 chỗ ngồi & tăng doanh thu vé</div>
+              </div>
+              <button class="btn-kaiser" style="font-size:11px; padding:4px 8px;" onclick="app.upgradeFacility('stadium')">Nâng Cấp ($15M)</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#101726; padding:10px; border-radius:6px;">
+              <div>
+                <b id="facTrainingText">Trung tâm huấn luyện (Cấp 3)</b>
+                <div style="font-size:11px; color:var(--text-muted);">Tăng tốc độ hồi phục thể lực toàn đội</div>
+              </div>
+              <button class="btn-kaiser" style="font-size:11px; padding:4px 8px;" onclick="app.upgradeFacility('training')">Nâng Cấp ($10M)</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#101726; padding:10px; border-radius:6px;">
+              <div>
+                <b id="facYouthText">Học viện đào tạo trẻ (Cấp 3)</b>
+                <div style="font-size:11px; color:var(--text-muted);">Tăng tỷ lệ sản sinh thần đồng 95+ tiềm năng</div>
+              </div>
+              <button class="btn-kaiser" style="font-size:11px; padding:4px 8px;" onclick="app.upgradeFacility('youth')">Nâng Cấp ($12M)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thống kê cá nhân & Phòng truyền thống -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px;">
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span id="goldenBootTitle">🥇 VUA PHÁ LƯỚI GIẢI ĐẤU (GOLDEN BOOT)</span>
+          </div>
+          <table class="kaiser-table" id="topScorersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Cầu Thủ</th>
+                <th>CLB</th>
+                <th style="text-align:right;">Bàn Thắng</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>🏆 PHÒNG TRUYỀN THỐNG & DANH HIỆU HLV</span>
+          </div>
+          <div id="trophyCabinetList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 9: TRUYỀN THÔNG & BÁO CHÍ ==================== -->
+    <section id="view-media" class="kaiser-view" style="display:none;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>🎙️ HỌP BÁO TRƯỚC VÒNG ĐẤU</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Trả lời phỏng vấn các nhà báo để củng cố tinh thần học trò.</p>
+          <div id="pressConferenceBox" style="background:#101726; border:1px solid var(--border-bright); border-radius:8px; padding:16px;">
+            <!-- Render câu hỏi phỏng vấn bằng JS -->
+          </div>
+        </div>
+
+        <div class="kaiser-card">
+          <div class="kaiser-card-h">
+            <span>💬 MẠNG XÃ HỘI (SOCIAL STREAM FAN FEED)</span>
+          </div>
+          <div id="socialFeedContainer" style="display:flex; flex-direction:column; gap:10px; max-height:420px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 10: CÔNG CỤ PRO UNLIMITED ==================== -->
+    <section id="view-editor" class="kaiser-view" style="display:none;">
+      <div class="kaiser-card">
+        <div class="kaiser-card-h">
+          <span>⚙️ BẢNG TÙY CHỈNH HỆ THỐNG & SANDBOX (KENTOP STUDIO)</span>
+          <span class="unlimited-badge">ĐÃ MỞ KHÓA TOÀN BỘ</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">
+          Dự án Kentop Football mang đến trải nghiệm bóng đá trọn vẹn: không giới hạn mùa giải, không quảng cáo, mở full quyền điều khiển sự nghiệp câu lạc bộ!
+        </p>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+          <div class="kaiser-card" style="background:#101726;">
+            <div style="font-weight:900; margin-bottom:8px; color:var(--accent-gold);">💰 Bơm Ngân Sách CLB</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Cộng trực tiếp tiền vào quỹ chuyển nhượng.</p>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-kaiser primary-gold" onclick="app.cheatMoney(100000000)">+$100 Triệu</button>
+              <button class="btn-kaiser primary-gold" onclick="app.cheatMoney(500000000)">+$500 Triệu</button>
+            </div>
+          </div>
+
+          <div class="kaiser-card" style="background:#101726;">
+            <div style="font-weight:900; margin-bottom:8px; color:var(--accent-green);">💪 Hồi Phục 100% Thể Lực</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Đưa thể lực toàn bộ 25 cầu thủ lên mức tối đa ngay lập tức.</p>
+            <button class="btn-kaiser green-action" onclick="app.cheatFitness()">Hồi Phục Thể Lực</button>
+          </div>
+
+          <div class="kaiser-card" style="background:#101726;">
+            <div style="font-weight:900; margin-bottom:8px; color:var(--accent-blue);">⭐ Siêu Đội Hình OVR 95</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Biến tất cả cầu thủ trong đội thành siêu sao chỉ số 95.</p>
+            <button class="btn-kaiser" onclick="app.cheatSuperTeam()">Kích Hoạt Siêu Đội Hình</button>
+          </div>
+
+          <div class="kaiser-card" style="background:#101726;">
+            <div style="font-weight:900; margin-bottom:8px; color:var(--accent-purple);">💾 Xuất / Nhập Save JSON</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Lưu và chuyển đổi file save sang máy khác.</p>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-kaiser" onclick="app.exportSave()">📥 Tải File Save</button>
+              <button class="btn-kaiser" onclick="document.getElementById('importFile').click()">📤 Nạp Save</button>
+              <input type="file" id="importFile" accept=".json" style="display:none;" onchange="app.importSave(this)">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; border-top:1px solid var(--border-color); padding-top:16px;">
+          <button class="btn-kaiser red-action" onclick="app.resetAll()">⚠️ Khởi Động Lại & Chọn CLB Mới</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: HỒ SƠ CHI TIẾT CẦU THỦ VỚI RADAR 5 TRỤC -->
+  <div class="kaiser-modal-back" id="playerModal" style="display:none;">
+    <div class="kaiser-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge-pos pos-FW" id="modalPlayerPos">ST</span>
+          <h2 style="font-size:22px;" id="modalPlayerName">Erling Jealand</h2>
+        </div>
+        <button class="btn-kaiser" style="padding:4px 8px; font-size:12px;" onclick="document.getElementById('playerModal').style.display='none'">✕</button>
+      </div>
+
+      <div style="background:#0F1522; border-radius:8px; padding:16px; margin-bottom:16px;">
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; text-align:center; margin-bottom:16px;">
+          <div><div class="summary-label">OVR</div><div style="font-size:24px; font-weight:900; color:var(--accent-gold);" id="modalPlayerOvr">93</div></div>
+          <div><div class="summary-label">Tiềm Năng</div><div style="font-size:24px; font-weight:900; color:var(--accent-blue);" id="modalPlayerPot">96</div></div>
+          <div><div class="summary-label">Tuổi</div><div style="font-size:24px; font-weight:900;" id="modalPlayerAge">24</div></div>
+          <div><div class="summary-label">Thể Lực</div><div style="font-size:24px; font-weight:900; color:var(--accent-green);" id="modalPlayerCond">100%</div></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
+          <div>Tốc độ (PAC): <b id="modalPac">91</b></div>
+          <div>Sút bóng (SHO): <b id="modalSho">96</b></div>
+          <div>Chuyền bóng (PAS): <b id="modalPas">72</b></div>
+          <div>Rê bóng (DRI): <b id="modalDri">82</b></div>
+          <div>Phòng ngự (DEF): <b id="modalDef">45</b></div>
+          <div>Thể chất (PHY): <b id="modalPhy">91</b></div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:16px;">
+        <div>Giá trị: <b style="color:var(--accent-gold);" id="modalVal">$195,000,000</b></div>
+        <div>Lương: <b id="modalWage">$420,000/tuần</b></div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button class="btn-kaiser green-action" style="flex:1;" onclick="alert('Đã gia hạn hợp đồng thêm 2 năm!')">📝 Gia Hạn Hợp Đồng</button>
+        <button class="btn-kaiser red-action" style="flex:1;" onclick="alert('Đã đưa vào danh sách chuyển nhượng!')">💼 Chuyển Nhượng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CẤM / CHỌN TƯỚNG (ESPORTS BAN/PICK DRAFT PHASE) -->
+  <div class="kaiser-modal-back" id="esportsDraftModal" style="display:none;">
+    <div class="kaiser-modal-box" style="max-width:640px;">
+      <div style="text-align:center; margin-bottom:16px;">
+        <div style="font-size:34px; margin-bottom:4px;">🎮</div>
+        <h2 style="font-size:22px; margin-bottom:4px;">GIAI ĐOẠN CẤM / CHỌN (BAN / PICK DRAFT)</h2>
+        <p style="font-size:12px; color:var(--text-muted);">Cấm chiến thuật sở trường của đối phương và chọn đội hình tối ưu trước khi bước vào Summoner's Rift.</p>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="summary-label" style="margin-bottom:8px;">1. LƯỢT CẤM (BAN) ĐỐI THỦ:</div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+          <button class="btn-kaiser primary-gold" id="draftBan1" onclick="app.selectDraftBan('jungle', this)">🚫 Cấm Tướng Đi Rừng</button>
+          <button class="btn-kaiser" id="draftBan2" onclick="app.selectDraftBan('mid', this)">🚫 Cấm Pháp Sư Đường Giữa</button>
+          <button class="btn-kaiser" id="draftBan3" onclick="app.selectDraftBan('adc', this)">🚫 Cấm Xạ Thủ Late Game</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <div class="summary-label" style="margin-bottom:8px;">2. CHỌN ĐỘI HÌNH (TEAM COMP):</div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+          <button class="btn-kaiser primary-gold" id="draftComp1" onclick="app.selectDraftComp('wombo', this)">⚔️ Wombo Combo (+Giao tranh)</button>
+          <button class="btn-kaiser" id="draftComp2" onclick="app.selectDraftComp('split', this)">🏃 Đẩy Lẻ 1-3-1 (+Vàng)</button>
+          <button class="btn-kaiser" id="draftComp3" onclick="app.selectDraftComp('protect', this)">🛡️ Bảo Kê Xạ Thủ (+Phòng thủ)</button>
+        </div>
+      </div>
+
+      <button class="btn-kaiser green-action" style="width:100%; padding:12px; font-size:15px;" onclick="app.confirmEsportsDraft()">🚀 KHÓA ĐỘI HÌNH & VÀO SUMMONER'S RIFT</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PHÒNG THAY ĐỒ GIỜ NGHỈ GIỮA HIỆP (HALF-TIME TEAM TALK) -->
+  <div class="kaiser-modal-back" id="halfTimeModal" style="display:none;">
+    <div class="kaiser-modal-box" style="max-width:600px; text-align:center;">
+      <div style="font-size:36px; margin-bottom:6px;">🚪</div>
+      <h2 id="halfTimeModalTitle" style="font-size:24px; margin-bottom:4px;">PHÒNG THAY ĐỒ GIỜ NGHỈ GIỮA HIỆP (45')</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;" id="halfTimeScoreSummary">Tỉ số hiện tại: 0 - 0. Hãy đưa ra bài phát biểu chỉ đạo hiệp 2!</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
+        <button class="btn-kaiser" style="text-align:left; padding:12px; border-color:var(--accent-red);" onclick="app.submitHalfTimeTalk('hairdryer')">
+          <div style="font-weight:900; color:var(--accent-red); margin-bottom:4px;">🔥 "Sấy tóc" dữ dội</div>
+          <div style="font-size:11px; color:#cbd5e1;">Quát mắng và kích thích lòng tự ái (+4 Sức mạnh công, +20 Hưng phấn).</div>
+        </button>
+
+        <button class="btn-kaiser" style="text-align:left; padding:12px; border-color:var(--accent-blue);" onclick="app.submitHalfTimeTalk('calm')">
+          <div style="font-weight:900; color:var(--accent-blue); margin-bottom:4px;">💬 Động viên bình tĩnh</div>
+          <div style="font-size:11px; color:#cbd5e1;">Ân cần nhắc nhở chơi đúng sức mình (+35 Hưng phấn tức thì).</div>
+        </button>
+
+        <button class="btn-kaiser" style="text-align:left; padding:12px; border-color:var(--accent-green);" onclick="app.submitHalfTimeTalk('defensive')">
+          <div style="font-weight:900; color:var(--accent-green); margin-bottom:4px;">🛡️ Xiết chặt phòng ngự</div>
+          <div style="font-size:11px; color:#cbd5e1;">Bọc lót chắc chắn, kích hoạt Catenaccio 15 phút đầu hiệp 2.</div>
+        </button>
+
+        <button class="btn-kaiser" style="text-align:left; padding:12px; border-color:var(--accent-gold);" onclick="app.submitHalfTimeTalk('allout')">
+          <div style="font-weight:900; color:var(--accent-gold); margin-bottom:4px;">⚔️ Tấn công tổng lực</div>
+          <div style="font-size:11px; color:#cbd5e1;">Dâng cao toàn bộ đội hình, gia tăng tối đa cơ hội ghi bàn (+6 Sức mạnh).</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CẤM / CHỌN TƯỚNG (ESPORTS BAN/PICK DRAFT PHASE) -->
+  <div class="kaiser-modal-back" id="esportsDraftModal" style="display:none;">
+    <div class="kaiser-modal-box" style="max-width:640px;">
+      <div style="text-align:center; margin-bottom:16px;">
+        <div style="font-size:34px; margin-bottom:4px;">🎮</div>
+        <h2 style="font-size:22px; margin-bottom:4px;">GIAI ĐOẠN CẤM / CHỌN (BAN / PICK DRAFT)</h2>
+        <p style="font-size:12px; color:var(--text-muted);">Cấm chiến thuật sở trường của đối phương và chọn đội hình tối ưu trước khi bước vào Summoner's Rift.</p>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="summary-label" style="margin-bottom:8px;">1. LƯỢT CẤM (BAN) ĐỐI THỦ:</div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+          <button class="btn-kaiser primary-gold" id="draftBan1" onclick="app.selectDraftBan('jungle', this)">🚫 Cấm Tướng Đi Rừng</button>
+          <button class="btn-kaiser" id="draftBan2" onclick="app.selectDraftBan('mid', this)">🚫 Cấm Pháp Sư Đường Giữa</button>
+          <button class="btn-kaiser" id="draftBan3" onclick="app.selectDraftBan('adc', this)">🚫 Cấm Xạ Thủ Late Game</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <div class="summary-label" style="margin-bottom:8px;">2. CHỌN ĐỘI HÌNH (TEAM COMP):</div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+          <button class="btn-kaiser primary-gold" id="draftComp1" onclick="app.selectDraftComp('wombo', this)">⚔️ Wombo Combo (+Giao tranh)</button>
+          <button class="btn-kaiser" id="draftComp2" onclick="app.selectDraftComp('split', this)">🏃 Đẩy Lẻ 1-3-1 (+Vàng)</button>
+          <button class="btn-kaiser" id="draftComp3" onclick="app.selectDraftComp('protect', this)">🛡️ Bảo Kê Xạ Thủ (+Phòng thủ)</button>
+        </div>
+      </div>
+
+      <button class="btn-kaiser green-action" style="width:100%; padding:12px; font-size:15px;" onclick="app.confirmEsportsDraft()">🚀 KHÓA ĐỘI HÌNH & VÀO SUMMONER'S RIFT</button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    // ========================================================
+    // KAISER UI APPLICATION ORCHESTRATOR
+    // ========================================================
+    class KaiserApp {
+      constructor() {
+        this.selectedSport = "football";
+        this.selectedLeagueId = "england_1";
+        this.selectedAppointClub = null;
+        this.activeEngine = null;
+        this.cachedMatchResult = null;
+        this.isSimulatingSeason = false;
+        this.currentTransferTab = "free";
+        this.transferSearchQuery = "";
+        this.transferPosFilter = "ALL";
+        this.transferClubFilter = "ALL";
+      }
+
+      init() {
+        this.showHomeIntro();
+      }
+
+      showHomeIntro() {
+        const strip = document.getElementById("seasonTimelineStrip");
+        const nav = document.getElementById("kaiserMainPillNav");
+        const pill = document.getElementById("topClubHeaderPill");
+        if (strip) strip.style.display = "none";
+        if (nav) nav.style.display = "none";
+        if (pill) pill.style.display = "none";
+
+        const brandEl = document.getElementById("brandLogoText");
+        if (brandEl) brandEl.innerHTML = `kentop<span class="brand-accent">.sports</span>`;
+
+        const hasSave = !!(kaiserGame && kaiserGame.state && kaiserGame.getUserClub());
+        const contBtn = document.getElementById("btnContinueCareer");
+        const newBtn = document.getElementById("btnStartNewCareer");
+        if (contBtn) {
+          if (hasSave) {
+            const club = kaiserGame.getUserClub();
+            contBtn.style.display = "inline-flex";
+            contBtn.innerText = `▶ TIẾP TỤC (${club.name} · Mùa ${kaiserGame.state.season})`;
+          } else {
+            contBtn.style.display = "none";
+          }
+        }
+        if (newBtn) {
+          newBtn.className = hasSave ? "home-btn-secondary" : "home-btn-primary";
+        }
+
+        this.hideAllViews();
+        const introView = document.getElementById("view-home-intro");
+        if (introView) introView.style.display = "block";
+      }
+
+      enterSportSelection(sport) {
+        this.showClubSelection();
+        this.selectSport(sport);
+      }
+
+      toggleSound() {
+        KAISER_DATA.sound.enabled = !KAISER_DATA.sound.enabled;
+        const btn = document.getElementById("soundToggleBtn");
+        if (btn) btn.innerText = KAISER_DATA.sound.enabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+      }
+
+      showClubSelection() {
+        const strip = document.getElementById("seasonTimelineStrip");
+        const nav = document.getElementById("kaiserMainPillNav");
+        const pill = document.getElementById("topClubHeaderPill");
+        if (strip) strip.style.display = "none";
+        if (nav) nav.style.display = "none";
+        if (pill) pill.style.display = "none";
+
+        this.hideAllViews();
+        const selView = document.getElementById("view-club-select");
+        if (selView) selView.style.display = "block";
+        this.renderClubSelectionGrid();
+      }
+
+      selectSport(sport) {
+        this.selectedSport = sport;
+        const cFoot = document.getElementById("sportCardFootball");
+        const cBask = document.getElementById("sportCardBasketball");
+        const cEspo = document.getElementById("sportCardEsports");
+        if (cFoot) cFoot.className = "sport-select-card" + (sport === "football" ? " active-football" : "");
+        if (cBask) cBask.className = "sport-select-card" + (sport === "basketball" ? " active-basketball" : "");
+        if (cEspo) cEspo.className = "sport-select-card" + (sport === "esports" ? " active-esports" : "");
+
+        const leagueRow = document.getElementById("leagueSelectorRow");
+        if (leagueRow) leagueRow.style.display = sport === "football" ? "flex" : "none";
+
+        if (sport === "football") {
+          if (this.selectedLeagueId !== "england_1" && this.selectedLeagueId !== "vietnam_1") {
+            this.selectedLeagueId = "england_1";
+          }
+        } else if (sport === "basketball") {
+          this.selectedLeagueId = "nba_vba";
+        } else if (sport === "esports") {
+          this.selectedLeagueId = "lol_worlds";
+        }
+        this.renderClubSelectionGrid();
+      }
+
+      filterSelectLeague(leagueId) {
+        this.selectedLeagueId = leagueId;
+        const engBtn = document.getElementById("btnLeagueEng");
+        const vnBtn = document.getElementById("btnLeagueVn");
+        if (engBtn) engBtn.classList.toggle("primary-gold", leagueId === "england_1");
+        if (vnBtn) vnBtn.classList.toggle("primary-gold", leagueId === "vietnam_1");
+        this.renderClubSelectionGrid();
+      }
+
+      getSportClubsPool() {
+        if (this.selectedSport === "basketball") return KAISER_DATA.basketballClubs || [];
+        if (this.selectedSport === "esports") return KAISER_DATA.esportsClubs || [];
+        return KAISER_DATA.clubs || [];
+      }
+
+      renderClubSelectionGrid() {
+        const grid = document.getElementById("clubSelectionGrid");
+        if (!grid) return;
+        const clubs = this.getSportClubsPool().filter(c => c.leagueId === this.selectedLeagueId);
+        const starLabel = this.selectedSport === "esports" ? "Tuyển thủ chủ lực" : "Cầu thủ chủ chốt";
+
+        grid.innerHTML = clubs.map(c => `
+          <div class="kaiser-card" style="cursor:pointer; transition:transform 0.15s;" onclick="app.previewAppointment('${c.id}')" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div class="team-emblem-circle" style="background:${c.primaryColor || '#1C2C5B'};">${c.shortName}</div>
+              <span class="tier-tag-pill ${c.tierClass || 'contender'}">${c.tierTag || 'CLB'}</span>
+            </div>
+            <h3 style="font-size:18px; margin-bottom:4px;">${c.name}</h3>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">⭐ Đánh giá: <b>${c.power?.ovr || 75} OVR</b> · Ngân sách: <b style="color:var(--accent-gold);">$${Math.round((c.budget || 50000000) / 1000000)}M</b></div>
+            <div style="font-size:12px; color:#cbd5e1; border-top:1px solid var(--border-color); padding-top:8px;">
+              ${starLabel}: <b style="color:var(--accent-gold);">${c.keyPlayer || 'Đội trưởng'}</b>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      previewAppointment(clubId) {
+        const c = this.getSportClubsPool().find(club => club.id === clubId);
+        if (!c) return;
+        this.selectedAppointClub = c;
+
+        const nameEl = document.getElementById("appointClubName");
+        const badgeEl = document.getElementById("appointBadge");
+        const stadEl = document.getElementById("appointStadiumName");
+        const ovrEl = document.getElementById("appointOvr");
+        const attEl = document.getElementById("appointAtt");
+        const midEl = document.getElementById("appointMid");
+        const defEl = document.getElementById("appointDef");
+
+        if (nameEl) nameEl.innerText = c.name;
+        if (badgeEl) {
+          badgeEl.innerText = c.shortName;
+          badgeEl.style.background = c.primaryColor || "#1C2C5B";
+        }
+        const venueWord = this.selectedSport === "esports" ? "Nhà thi đấu" : (this.selectedSport === "basketball" ? "Nhà thi đấu" : "Sân vận động");
+        if (stadEl) stadEl.innerText = `${venueWord} ${c.stadiumName} (${(c.stadiumCapacity || 15000).toLocaleString()} chỗ ngồi)`;
+        if (ovrEl) ovrEl.innerText = c.power?.ovr || 75;
+        if (attEl) attEl.innerText = c.power?.att || 75;
+        if (midEl) midEl.innerText = c.power?.mid || 75;
+        if (defEl) defEl.innerText = c.power?.def || 75;
+
+        this.hideAllViews();
+        const appView = document.getElementById("view-club-appointment");
+        if (appView) appView.style.display = "block";
+      }
+
+      confirmTakeCharge() {
+        if (!this.selectedAppointClub) return;
+        kaiserGame.startCareer(this.selectedAppointClub.id, this.selectedSport);
+        this.showDashboard();
+      }
+
+      showDashboard() {
+        const club = kaiserGame.getUserClub();
+        if (!kaiserGame.state || !club) {
+          this.showClubSelection();
+          return;
+        }
+
+        const strip = document.getElementById("seasonTimelineStrip");
+        const nav = document.getElementById("kaiserMainPillNav");
+        const pill = document.getElementById("topClubHeaderPill");
+        if (strip) strip.style.display = "flex";
+        if (nav) nav.style.display = "flex";
+        if (pill) pill.style.display = "flex";
+
+        const sport = kaiserGame.state.sport || "football";
+        const brandEl = document.getElementById("brandLogoText");
+        if (brandEl) {
+          brandEl.innerHTML = sport === "basketball"
+            ? `kentop<span class="brand-accent">.basketball</span>`
+            : sport === "esports"
+              ? `kentop<span class="brand-accent">.esports</span>`
+              : `kentop<span class="brand-accent">.football</span>`;
+        }
+
+        const badgeEl = document.getElementById("topClubBadge");
+        const titleEl = document.getElementById("topClubTitle");
+        const budgetEl = document.getElementById("topBudgetText");
+
+        if (badgeEl) {
+          badgeEl.innerText = club.shortName;
+          badgeEl.style.background = club.primaryColor || "#1C2C5B";
+        }
+        if (titleEl) titleEl.innerText = club.name;
+        if (budgetEl) budgetEl.innerText = `$${Math.round((club.budget || 50000000) / 1000000)}M`;
+
+        this.renderTimelineStrip();
+        this.switchMainView("dashboard");
+      }
+
+      renderTimelineStrip() {
+        if (!kaiserGame.state) return;
+        const gw = kaiserGame.state.gameweek || 1;
+        const max = kaiserGame.state.maxGameweeks || 38;
+
+        const roundBadge = document.getElementById("stripRoundBadge");
+        const heroBadge = document.getElementById("heroGwBadge");
+        if (roundBadge) roundBadge.innerText = `VÒNG ĐẤU ${gw} / ${max}`;
+        if (heroBadge) heroBadge.innerText = `VÒNG ĐẤU ${gw} / ${max}`;
+
+        const track = document.getElementById("stripTimelineTrack");
+        if (track) {
+          track.innerHTML = Array.from({ length: max }, (_, i) => {
+            const roundNum = i + 1;
+            const isDone = roundNum < gw;
+            const isCurr = roundNum === gw;
+            return `<div class="timeline-step-node ${isDone ? 'completed' : isCurr ? 'current' : ''}" title="Vòng ${roundNum}"></div>`;
+          }).join("");
+        }
+      }
+
+      switchMainView(viewId) {
+        try {
+          this.hideAllViews();
+          document.querySelectorAll(".kaiser-nav-pill").forEach(p => p.classList.remove("active"));
+          const activePill = document.querySelector(`.kaiser-nav-pill[data-view="${viewId}"]`);
+          if (activePill) activePill.classList.add("active");
+
+          const el = document.getElementById(`view-${viewId}`);
+          if (el) el.style.display = "block";
+
+          if (!kaiserGame || !kaiserGame.state) return;
+          if (viewId === "dashboard") this.renderDashboard();
+          else if (viewId === "squad") this.renderSquad();
+          else if (viewId === "tactics") this.renderTactics();
+          else if (viewId === "transfers") this.renderTransfers();
+          else if (viewId === "academy") this.renderAcademy();
+          else if (viewId === "season") this.renderSeason();
+          else if (viewId === "media") this.renderMedia();
+          else if (viewId === "editor") {}
+        } catch(e) {
+          console.error('[KaiserApp] switchMainView lỗi:', e);
+        }
+      }
+
+      hideAllViews() {
+        document.querySelectorAll(".kaiser-view").forEach(v => v.style.display = "none");
+      }
+
+      // --- DASHBOARD RENDER ---
+      renderDashboard() {
+        const club = kaiserGame.getUserClub();
+        if (!club) return;
+
+        const match = kaiserGame.getUserMatch();
+        if (match) {
+          const home = kaiserGame.getClub(match.homeId);
+          const away = kaiserGame.getClub(match.awayId);
+          if (home && away) {
+            const homeName = document.getElementById("heroHomeName");
+            const homeBadge = document.getElementById("heroHomeBadge");
+            const awayName = document.getElementById("heroAwayName");
+            const awayBadge = document.getElementById("heroAwayBadge");
+            const venuePill = document.getElementById("heroVenuePill");
+
+            if (homeName) homeName.innerText = home.name;
+            if (homeBadge) {
+              homeBadge.innerText = home.shortName;
+              homeBadge.style.background = home.primaryColor || "#38bdf8";
+            }
+            if (awayName) awayName.innerText = away.name;
+            if (awayBadge) {
+              awayBadge.innerText = away.shortName;
+              awayBadge.style.background = away.primaryColor || "#ef4444";
+            }
+            const isHome = home.id === club.id;
+            if (venuePill) venuePill.innerText = isHome ? `SÂN NHÀ (${club.stadiumName})` : `SÂN KHÁCH (${home.stadiumName})`;
+
+            // Chỉ số Dự đoán Trận đấu (Pre-Match Prediction)
+            const predBox = document.getElementById("heroPredictionBox");
+            if (predBox) {
+              const sport = kaiserGame.state?.sport || "football";
+              const hOvr = home.power?.ovr || 80;
+              const aOvr = away.power?.ovr || 80;
+              const diff = (hOvr + 2) - aOvr;
+              let pHome, pDraw = 0, pAway;
+              if (sport === "football") {
+                pHome = Math.max(15, Math.min(72, Math.round(40 + diff * 2.2)));
+                pDraw = Math.max(15, Math.min(32, 28 - Math.abs(diff)));
+                pAway = Math.max(10, 100 - pHome - pDraw);
+              } else {
+                pHome = Math.max(18, Math.min(82, Math.round(50 + diff * 2.5)));
+                pAway = 100 - pHome;
+              }
+              const predScore = sport === "basketball"
+                ? `${Math.round(102 + Math.max(-8, diff))} - ${Math.round(100 - Math.max(-8, diff))}`
+                : sport === "esports"
+                  ? `${Math.max(8, Math.round(15 + diff * 0.5))} - ${Math.max(8, Math.round(13 - diff * 0.5))} Kills`
+                  : `${diff >= 3 ? '2 - 0' : diff >= 0 ? '2 - 1' : '1 - 2'}`;
+              predBox.style.display = "block";
+              predBox.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                  <span style="color:var(--text-muted); font-weight:700;">🔮 DỰ ĐOÁN CHUYÊN GIA</span>
+                  <span style="color:var(--accent-gold); font-weight:800;">Tỉ số dự kiến: ${predScore}</span>
+                </div>
+                <div class="prediction-bar-track">
+                  <div class="prediction-seg-home" style="width:${pHome}%"></div>
+                  ${pDraw > 0 ? `<div class="prediction-seg-draw" style="width:${pDraw}%"></div>` : ''}
+                  <div class="prediction-seg-away" style="width:${pAway}%"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:#CBD5E1;">
+                  <span>${home.shortName} Thắng: <b style="color:var(--accent-green);">${pHome}%</b> (OVR ${hOvr})</span>
+                  ${pDraw > 0 ? `<span>Hòa: <b>${pDraw}%</b></span>` : ''}
+                  <span>${away.shortName} Thắng: <b style="color:var(--accent-red);">${pAway}%</b> (OVR ${aOvr})</span>
+                </div>
+              `;
+            }
+          }
+        } else {
+          const homeName = document.getElementById("heroHomeName");
+          const homeBadge = document.getElementById("heroHomeBadge");
+          const awayName = document.getElementById("heroAwayName");
+          const awayBadge = document.getElementById("heroAwayBadge");
+          const venuePill = document.getElementById("heroVenuePill");
+
+          if (homeName) homeName.innerText = club.name;
+          if (homeBadge) {
+            homeBadge.innerText = club.shortName;
+            homeBadge.style.background = club.primaryColor || "#1C2C5B";
+          }
+          if (awayName) awayName.innerText = "Nghỉ vòng này";
+          if (awayBadge) awayBadge.innerText = "BYE";
+          if (venuePill) venuePill.innerText = "NGHỈ THI ĐẤU";
+        }
+
+        // Mini Table
+        if (kaiserGame.state && kaiserGame.state.standings) {
+          const sorted = Object.values(kaiserGame.state.standings)
+            .filter(st => kaiserGame.getClub(st.clubId))
+            .sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+          const tbody = document.querySelector("#dashboardMiniTable tbody");
+          if (tbody) {
+            tbody.innerHTML = sorted.slice(0, 5).map((st, i) => {
+              const c = kaiserGame.getClub(st.clubId);
+              const isUser = c ? c.id === kaiserGame.state.userClubId : false;
+              return `
+                <tr style="${isUser ? 'background:rgba(229,169,60,0.15); font-weight:800;' : ''}">
+                  <td>${i + 1}</td>
+                  <td>${c ? c.name : 'CLB'}</td>
+                  <td>${st.played}</td>
+                  <td>${st.gd > 0 ? '+' + st.gd : st.gd}</td>
+                  <td style="color:var(--accent-gold); font-weight:900;">${st.pts}</td>
+                </tr>
+              `;
+            }).join("");
+          }
+        }
+
+        // News
+        const newsBox = document.getElementById("dashboardNewsList");
+        if (newsBox && kaiserGame.state && kaiserGame.state.news) {
+          newsBox.innerHTML = kaiserGame.state.news.slice(0, 4).map(n => `
+            <div style="background:#161D2B; padding:10px 14px; border-radius:6px; border-left:3px solid var(--accent-gold);">
+              <div style="font-size:11px; color:var(--text-muted);">${n.date}</div>
+              <div style="font-weight:800; font-size:13px; margin:2px 0;">${n.title}</div>
+              <div style="font-size:12px; color:#cbd5e1;">${n.content}</div>
+            </div>
+          `).join("");
+        }
+
+        // Tình huống phòng thay đồ
+        this.renderDilemma();
+      }
+
+      renderDilemma() {
+        const box = document.getElementById("dashboardDilemmaBox");
+        if (!box) return;
+        const d = kaiserGame.state?.currentDilemma;
+        if (d && !d.resolved) {
+          box.style.display = "block";
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="round-status-badge" style="font-size:11px; background:var(--accent-gold); color:#000;">⚠️ TÌNH HUỐNG PHÒNG THAY ĐỒ</span>
+              <span style="font-size:11px; color:var(--text-muted);">Trợ lý: Thầy Tư Việt Vị báo cáo</span>
+            </div>
+            <h3 style="font-size:16px; margin-bottom:6px; color:#fff;">${d.title}</h3>
+            <p style="font-size:12px; color:#cbd5e1; margin-bottom:14px; line-height:1.5;">${d.desc}</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${d.options.map((opt, i) => `
+                <button class="dilemma-choice-btn" onclick="app.resolveDilemma(${i})">
+                  👉 ${opt.text}
+                </button>
+              `).join("")}
+            </div>
+          `;
+        } else {
+          box.style.display = "none";
+        }
+      }
+
+      resolveDilemma(choiceIdx) {
+        const msg = kaiserGame.resolveDressingRoomDilemma(choiceIdx);
+        if (msg) alert(msg);
+        this.showDashboard();
+      }
+
+      // --- SQUAD RENDER ---
+      renderSquad() {
+        const club = kaiserGame.getUserClub();
+        if (!club || !club.players) return;
+        const tbody = document.querySelector("#fullSquadTable tbody");
+        if (!tbody) return;
+
+        tbody.innerHTML = club.players.map((p, i) => {
+          const isStarter = i < 11;
+          const posClass = `pos-${p.pos || 'MF'}`;
+          const condVal = Math.round(p.cond ?? 100);
+          return `
+            <tr style="cursor:pointer; ${isStarter ? 'background:rgba(255,255,255,0.02);' : ''}" onclick="app.openPlayerModal('${p.id}')">
+              <td style="font-weight:900; color:${isStarter ? 'var(--accent-gold)' : 'var(--text-dim)'};">${p.num || (i + 1)}</td>
+              <td><span class="badge-pos ${posClass}">${p.pos || 'MF'}</span></td>
+              <td style="font-weight:800;">${p.name} ${isStarter ? '★' : ''}</td>
+              <td style="font-weight:900; color:var(--accent-gold);">${p.ovr || 75}</td>
+              <td>${p.age || 24}</td>
+              <td>${p.nat || 'VN'}</td>
+              <td>$${(p.wage || 0).toLocaleString()}</td>
+              <td>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="font-size:11px;">${condVal}%</span>
+                  <div style="width:40px; height:5px; background:#1E2638; border-radius:3px; overflow:hidden;">
+                    <div style="width:${Math.min(100, Math.max(0, condVal))}%; height:100%; background:${condVal > 70 ? 'var(--accent-green)' : 'var(--accent-gold)'};"></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div style="display:flex; gap:3px;">
+                  ${(p.form || [7, 7, 7, 7, 7]).map(r => `<span style="font-size:10px; font-weight:800; color:${r >= 8 ? 'var(--accent-green)' : 'var(--text-muted)'};">${r}</span>`).join(" ")}
+                </div>
+              </td>
+              <td>
+                ${(p.traits || []).map(t => {
+                  const tr = KAISER_DATA.traits.find(item => item.id === t);
+                  return tr ? `<span title="${tr.desc}">${tr.icon}</span>` : '';
+                }).join(" ")}
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      openPlayerModal(playerId) {
+        const club = kaiserGame.getUserClub();
+        if (!club || !club.players) return;
+        const p = club.players.find(item => item.id === playerId);
+        if (!p) return;
+
+        const nameEl = document.getElementById("modalPlayerName");
+        const posEl = document.getElementById("modalPlayerPos");
+        const ovrEl = document.getElementById("modalPlayerOvr");
+        const potEl = document.getElementById("modalPlayerPot");
+        const ageEl = document.getElementById("modalPlayerAge");
+        const condEl = document.getElementById("modalPlayerCond");
+
+        if (nameEl) nameEl.innerText = p.name || "Cầu thủ";
+        if (posEl) {
+          posEl.innerText = p.pos || "MF";
+          posEl.className = `badge-pos pos-${p.pos || 'MF'}`;
+        }
+        if (ovrEl) ovrEl.innerText = p.ovr || 75;
+        if (potEl) potEl.innerText = p.pot || p.ovr || 80;
+        if (ageEl) ageEl.innerText = p.age || 24;
+        if (condEl) condEl.innerText = `${Math.round(p.cond ?? 100)}%`;
+
+        const pacEl = document.getElementById("modalPac");
+        const shoEl = document.getElementById("modalSho");
+        const pasEl = document.getElementById("modalPas");
+        const driEl = document.getElementById("modalDri");
+        const defEl = document.getElementById("modalDef");
+        const phyEl = document.getElementById("modalPhy");
+
+        if (pacEl) pacEl.innerText = p.att?.pac || 75;
+        if (shoEl) shoEl.innerText = p.att?.sho || 70;
+        if (pasEl) pasEl.innerText = p.att?.pas || 72;
+        if (driEl) driEl.innerText = p.att?.dri || 74;
+        if (defEl) defEl.innerText = p.att?.def || 65;
+        if (phyEl) phyEl.innerText = p.att?.phy || 70;
+
+        const valEl = document.getElementById("modalVal");
+        const wageEl = document.getElementById("modalWage");
+        if (valEl) valEl.innerText = `$${(p.val || 0).toLocaleString()}`;
+        if (wageEl) wageEl.innerText = `$${(p.wage || 0).toLocaleString()}/tuần`;
+
+        const modal = document.getElementById("playerModal");
+        if (modal) modal.style.display = "flex";
+      }
+
+      // --- TACTICS RENDER ---
+      renderTactics() {
+        const club = kaiserGame.getUserClub();
+        if (!club || !club.players) return;
+        const pitch = document.getElementById("tacticsPitch2D");
+        if (!pitch) return;
+        pitch.innerHTML = "";
+
+        const sport = kaiserGame.state?.sport || "football";
+        pitch.className = "tactics-2d-pitch" + (sport === "basketball" ? " tactics-court-basketball" : sport === "esports" ? " tactics-rift-esports" : "");
+
+        // Vẽ vạch sân / sàn đấu / bản đồ Rift bằng SVG
+        if (sport === "basketball") {
+          pitch.innerHTML = `
+            <svg class="tactics-svg-overlay" viewBox="0 0 400 500" preserveAspectRatio="none">
+              <rect x="14" y="14" width="372" height="472" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/>
+              <line x1="14" y1="250" x2="386" y2="250" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+              <circle cx="200" cy="250" r="48" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+              <rect x="135" y="14" width="130" height="105" fill="rgba(180,40,40,0.38)" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+              <path d="M 55 14 A 160 155 0 0 0 345 14" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+              <circle cx="200" cy="38" r="10" fill="none" stroke="#FF6B00" stroke-width="4"/>
+            </svg>`;
+        } else if (sport === "esports") {
+          pitch.innerHTML = `
+            <svg class="tactics-svg-overlay" viewBox="0 0 400 400" preserveAspectRatio="none">
+              <polyline points="45,355 45,45 355,45" fill="none" stroke="#26394D" stroke-width="24" stroke-linejoin="round"/>
+              <polyline points="45,355 355,355 355,45" fill="none" stroke="#26394D" stroke-width="24" stroke-linejoin="round"/>
+              <line x1="45" y1="355" x2="355" y2="45" stroke="#26394D" stroke-width="20"/>
+              <circle cx="128" cy="128" r="16" fill="#7C3AED" opacity="0.85"/>
+              <text x="128" y="132" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">BARON</text>
+              <circle cx="272" cy="272" r="16" fill="#F59E0B" opacity="0.85"/>
+              <text x="272" y="276" text-anchor="middle" fill="#000" font-size="10" font-weight="bold">RỒNG</text>
+              <rect x="26" y="346" width="34" height="34" rx="6" fill="#00D4FF"/>
+              <rect x="340" y="20" width="34" height="34" rx="6" fill="#EF4444"/>
+            </svg>`;
+        } else {
+          pitch.innerHTML = `
+            <svg class="tactics-svg-overlay" viewBox="0 0 400 600" preserveAspectRatio="none">
+              <rect x="14" y="14" width="372" height="572" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+              <line x1="14" y1="300" x2="386" y2="300" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+              <circle cx="200" cy="300" r="54" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+              <rect x="100" y="14" width="200" height="90" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+              <rect x="100" y="496" width="200" height="90" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+            </svg>`;
+        }
+
+        // Cập nhật 3 Giai đoạn chiến thuật theo bộ môn
+        const phaseCard = document.getElementById("tactics3PhaseCard");
+        if (phaseCard) {
+          if (sport === "basketball") {
+            phaseCard.innerHTML = `
+              <div class="kaiser-card-h"><span>⚙️ 3 GIAI ĐOẠN CHIẾN THUẬT BÓNG RỔ</span></div>
+              <div style="margin-bottom:14px;">
+                <div class="summary-label" style="margin-bottom:6px;">1. TẤN CÔNG (OFFENSE)</div>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:7px;">
+                  <option>Run & Gun (Ném 3 điểm tốc độ cao)</option>
+                  <option>Pick & Roll (Đột phá & kiến tạo)</option>
+                  <option>Post-Up (Đánh áp sát bảng rổ)</option>
+                </select>
+              </div>
+              <div style="margin-bottom:14px;">
+                <div class="summary-label" style="margin-bottom:6px;">2. CHUYỂN TRẠNG THÁI (TRANSITION)</div>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:7px;">
+                  <option>Phản công nhanh (Fast Break)</option>
+                  <option>Cân bằng tổ chức bài</option>
+                </select>
+              </div>
+              <div>
+                <div class="summary-label" style="margin-bottom:6px;">3. PHÒNG NGỰ (DEFENSE)</div>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:7px;">
+                  <option>Kèm người toàn sân (Man-to-Man)</option>
+                  <option>Phòng ngự khu vực (2-3 Zone)</option>
+                </select>
+              </div>`;
+          } else if (sport === "esports") {
+            phaseCard.innerHTML = `
+              <div class="kaiser-card-h"><span>⚙️ 3 GIAI ĐOẠN CHIẾN THUẬT LMHT</span></div>
+              <div style="margin-bottom:14px;">
+                <div class="summary-label" style="margin-bottom:6px;">1. ĐI ĐƯỜNG (LANING PHASE)</div>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:7px;">
+                  <option>Đánh cánh trên (Ưu tiên Top/Rừng)</option>
+                  <option>Đánh cánh dưới (Bảo kê Xạ Thủ)</option>
+                  <option>Đẩy lính kiểm soát Sứ Giả & Rồng</option>
+                </select>
+              </div>
+              <div style="margin-bottom:14px;">
+                <div class="summary-label" style="margin-bottom:6px;">2. GIỮA TRẬN (MID-GAME MACRO)</div>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:7px;">
+                  <option>Kiểm soát tầm nhìn & Bắt lẻ</option>
+                  <option>Đẩy lẻ 1-3-1 bào trụ</option>
+                </select>
+              </div>
+              <div>
+                <div class="summary-label" style="margin-bottom:6px;">3. GIAO TRANH TỔNG (LATE TEAMFIGHT)</div>
+                <select class="btn-kaiser" style="width:100%; font-size:12px; padding:7px;">
+                  <option>Mở giao tranh tổng quanh hang Baron</option>
+                  <option>Đánh lùi bảo vệ chủ lực</option>
+                </select>
+              </div>`;
+          }
+        }
+        const formDrop = document.getElementById("formationDropdown");
+        if (formDrop) {
+          if (sport === "basketball") {
+            formDrop.innerHTML = `
+              <option value="Small Ball">Small Ball (Bắn 3 điểm tốc độ)</option>
+              <option value="Twin Towers">Twin Towers (Áp đảo bảng rổ)</option>
+              <option value="Pace & Space">Pace & Space (Cân bằng hiện đại)</option>
+              <option value="Grit & Grind">Grit & Grind (Phòng ngự khu vực)</option>
+            `;
+          } else if (sport === "esports") {
+            formDrop.innerHTML = `
+              <option value="Wombo Combo">Wombo Combo (Giao tranh tổng)</option>
+              <option value="Split Push 1-3-1">Đẩy lẻ 1-3-1 (Kiểm soát bản đồ)</option>
+              <option value="Protect ADC">Bảo kê Xạ Thủ (Late Game)</option>
+              <option value="Early Skirmish">Đánh nhanh thắng nhanh (Early)</option>
+            `;
+          } else {
+            formDrop.innerHTML = `
+              <option value="4-3-3">4-3-3 Tấn công áp đảo</option>
+              <option value="4-2-3-1">4-2-3-1 Hiện đại cân bằng</option>
+              <option value="4-4-2">4-4-2 Cổ điển vững chắc</option>
+              <option value="3-5-2">3-5-2 Kiểm soát trung tuyến</option>
+              <option value="5-3-2">5-3-2 Tử thủ phản công</option>
+            `;
+          }
+          if (club.formation) formDrop.value = club.formation;
+        }
+        let formationCoords;
+        let maxStarters = 11;
+
+        if (sport === "basketball") {
+          maxStarters = 5;
+          formationCoords = [
+            { role: "PG", x: 50, y: 78 },
+            { role: "SG", x: 22, y: 55 },
+            { role: "SF", x: 78, y: 55 },
+            { role: "PF", x: 32, y: 28 },
+            { role: "C",  x: 68, y: 24 }
+          ];
+        } else if (sport === "esports") {
+          maxStarters = 5;
+          formationCoords = [
+            { role: "TOP", x: 20, y: 22 },
+            { role: "JGL", x: 38, y: 46 },
+            { role: "MID", x: 50, y: 50 },
+            { role: "ADC", x: 76, y: 76 },
+            { role: "SUP", x: 64, y: 82 }
+          ];
+        } else {
+          formationCoords = [
+            { role: "GK", x: 50, y: 90 },
+            { role: "LB", x: 18, y: 72 },
+            { role: "CB", x: 38, y: 74 },
+            { role: "CB", x: 62, y: 74 },
+            { role: "RB", x: 82, y: 72 },
+            { role: "DM", x: 50, y: 55 },
+            { role: "CM", x: 32, y: 44 },
+            { role: "CM", x: 68, y: 44 },
+            { role: "LW", x: 20, y: 22 },
+            { role: "ST", x: 50, y: 16 },
+            { role: "RW", x: 80, y: 22 }
+          ];
+        }
+
+        club.players.slice(0, maxStarters).forEach((p, i) => {
+          const coord = formationCoords[i] || { role: p.pos || "MF", x: 50, y: 50 };
+          const node = document.createElement("div");
+          node.className = "tactics-player-node";
+          node.style.left = `${coord.x}%`;
+          node.style.top = `${coord.y}%`;
+          node.onclick = () => this.openPlayerModal(p.id);
+          const lastName = p.name ? p.name.split(" ").pop() : `Cầu thủ ${i+1}`;
+          node.innerHTML = `
+            <div class="node-shirt" style="background:${club.primaryColor || '#1C2C5B'};">${p.ovr || 75}</div>
+            <div class="node-name">${lastName} (${p.pos || coord.role})</div>
+          `;
+          pitch.appendChild(node);
+        });
+      }
+
+      changeFormation(val) {
+        const club = kaiserGame.getUserClub();
+        if (club) {
+          club.formation = val;
+          this.renderTactics();
+          alert(`Đã đổi sơ đồ chiến thuật sang: ${val}!`);
+        }
+      }
+
+      openSubDrawer() {
+        const club = kaiserGame.getUserClub();
+        if (!club || !club.players) return;
+        const starterCount = (kaiserGame.state?.sport === "basketball" || kaiserGame.state?.sport === "esports") ? 5 : 11;
+        const starters = club.players.slice(0, starterCount);
+        const bench = club.players.slice(11);
+
+        if (bench.length === 0) {
+          alert("Câu lạc bộ không có cầu thủ dự bị trên băng ghế!");
+          return;
+        }
+
+        const outSelect = starters.map((p, i) => `<option value="${p.id}">${p.num || (i+1)}. ${p.name} (${p.pos} · Thể lực ${Math.round(p.cond ?? 100)}%)</option>`).join("");
+        const inSelect = bench.map((p, i) => `<option value="${p.id}">${p.num || (i+12)}. ${p.name} (${p.pos} · OVR ${p.ovr})</option>`).join("");
+        
+        const existing = document.getElementById("subModal");
+        if (existing) existing.remove();
+
+        const html = `
+          <div class="kaiser-modal-back" id="subModal" style="display:flex;">
+            <div class="kaiser-modal-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 style="font-size:18px;">🔄 THAY NGƯỜI TRỰC TIẾP TRONG TRẬN</h3>
+                <button class="btn-kaiser" style="padding:4px 8px;" onclick="document.getElementById('subModal').remove()">✕</button>
+              </div>
+              <div style="margin-bottom:12px;">
+                <label style="font-size:11px; color:var(--text-muted);">Cầu thủ rút ra (Đang trên sân):</label>
+                <select id="subOutPlayer" class="btn-kaiser" style="width:100%; margin-top:4px; font-size:13px;">${outSelect}</select>
+              </div>
+              <div style="margin-bottom:18px;">
+                <label style="font-size:11px; color:var(--text-muted);">Cầu thủ đưa vào (Băng ghế dự bị):</label>
+                <select id="subInPlayer" class="btn-kaiser" style="width:100%; margin-top:4px; font-size:13px;">${inSelect}</select>
+              </div>
+              <button class="btn-kaiser primary-gold" style="width:100%;" onclick="app.confirmLiveSub()">Xác Nhận Thay Người Ngay</button>
+            </div>
+          </div>
+        `;
+        document.body.insertAdjacentHTML("beforeend", html);
+      }
+
+      confirmLiveSub() {
+        const outEl = document.getElementById("subOutPlayer");
+        const inEl = document.getElementById("subInPlayer");
+        if (!outEl || !inEl) return;
+        const outId = outEl.value;
+        const inId = inEl.value;
+
+        if (this.activeEngine) {
+          const isHome = this.activeEngine.homeClub.id === kaiserGame.state.userClubId;
+          const res = this.activeEngine.substitute(isHome, outId, inId);
+          alert(res.msg);
+        }
+        document.getElementById("subModal")?.remove();
+      }
+
+      autoPickSquad() {
+        const club = kaiserGame.getUserClub();
+        if (!club || !club.players) return;
+        club.players.sort((a, b) => b.ovr - a.ovr);
+        alert("Đã tự động tối ưu hóa 11 cầu thủ xuất sắc nhất vào đội hình xuất phát!");
+        this.renderSquad();
+        this.renderTactics();
+      }
+
+      // --- 2D LIVE MATCH DAY ---
+      startLiveMatchDay() {
+        const userMatch = kaiserGame.getUserMatch();
+        if (!userMatch) {
+          alert("Tuần này đội bóng không có lịch thi đấu hoặc vòng đấu đã kết thúc!");
+          return;
+        }
+        const home = kaiserGame.getClub(userMatch.homeId);
+        const away = kaiserGame.getClub(userMatch.awayId);
+        if (!home || !away) {
+          alert("Không tìm thấy thông tin hai câu lạc bộ!");
+          return;
+        }
+
+        const hName = document.getElementById("liveHomeName");
+        const hBadge = document.getElementById("liveHomeBadge");
+        const aName = document.getElementById("liveAwayName");
+        const aBadge = document.getElementById("liveAwayBadge");
+
+        if (hName) hName.innerText = home.name;
+        if (hBadge) {
+          hBadge.innerText = home.shortName;
+          hBadge.style.background = home.primaryColor || "#38bdf8";
+        }
+        if (aName) aName.innerText = away.name;
+        if (aBadge) {
+          aBadge.innerText = away.shortName;
+          aBadge.style.background = away.primaryColor || "#ef4444";
+        }
+
+        const scoreEl = document.getElementById("liveScoreBox");
+        const clockEl = document.getElementById("liveMatchClock");
+        const feedEl = document.getElementById("liveMatchCommentaryFeed");
+
+        if (scoreEl) scoreEl.innerText = "0 - 0";
+        if (clockEl) clockEl.innerText = "0'";
+        if (feedEl) feedEl.innerHTML = "";
+
+        const canvas = document.getElementById("kaiserCanvasPitch");
+        const sport = kaiserGame.state?.sport || "football";
+        if (sport === "esports" && !this._esportsDraftConfirmed) {
+          this.draftBanChoice = "jungle";
+          this.draftCompChoice = "wombo";
+          const draftModal = document.getElementById("esportsDraftModal");
+          if (draftModal) { draftModal.style.display = "flex"; return; }
+        }
+        this._esportsDraftConfirmed = false;
+
+        if (sport === "basketball") {
+          this.activeEngine = new BasketballMatchEngine(home, away, canvas, { speed: 55 });
+        } else if (sport === "esports") {
+          this.activeEngine = new EsportsMatchEngine(home, away, canvas, { speed: 65 });
+          if (this.draftCompChoice === "wombo") this.activeEngine.momentum += 15;
+          else if (this.draftCompChoice === "split") this.activeEngine.homeXG += 1.5;
+          else if (this.draftCompChoice === "protect") this.activeEngine.activeBuffs.catenaccioUntil = 8;
+        } else {
+          this.activeEngine = new KaiserMatchEngine(home, away, canvas, { speed: 45 });
+        }
+
+        // Cập nhật nhãn thẻ bài chiến thuật theo bộ môn
+        const setCard = (id, title, cost, desc) => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          const tEl = btn.querySelector(".tactical-card-title");
+          const dEl = btn.querySelector(".tactical-card-desc");
+          if (tEl) tEl.innerHTML = `<span>${title}</span> <span class="tactical-card-cost">${cost}</span>`;
+          if (dEl) dEl.innerText = desc;
+        };
+
+        if (sport === "basketball") {
+          setCard("btnCardTikitaka", "⚡ Run & Gun", "35%", "Tăng mạnh tỷ lệ ném 3 điểm chuẩn xác trong 8 phút.");
+          setCard("btnCardGegenpress", "🔥 Full-Court Press", "40%", "Cướp bóng phản công & ghi điểm ngay lập tức!");
+          setCard("btnCardCatenaccio", "🛡️ Zone Defense", "30%", "Khóa chặt khu vực bảng rổ trong 8 phút.");
+          setCard("btnCardFergie", "🔥 Clutch Time", "50% (Phút 34+)", "Bùng nổ tinh thần ghi điểm ở hiệp cuối!");
+        } else if (sport === "esports") {
+          setCard("btnCardTikitaka", "⚡ Combo Giao Tranh", "35%", "Tăng sát thương teamfight tổng trong 7 phút.");
+          setCard("btnCardGegenpress", "🔥 Bắt Lẻ & Cướp Rừng", "40%", "Hạ gục ngay 2 thành viên đối phương!");
+          setCard("btnCardCatenaccio", "🛡️ Kiểm Soát Tầm Nhìn", "30%", "Phòng thủ trụ cực chắc trong 7 phút.");
+          setCard("btnCardFergie", "🐉 All-In Baron", "50% (Phút 20+)", "Ăn Baron Nashor & đẩy thẳng nhà chính!");
+        } else {
+          setCard("btnCardTikitaka", "⚡ Tiki-Taka Overload", "35%", "Tăng kiểm soát bóng & mở khóa đường chuyền sắc lẹm (15 phút).");
+          setCard("btnCardGegenpress", "🎯 Gegenpress Thần Tốc", "40%", "Cướp bóng tầm cao và tung ngay cú sút xG cao tức thì!");
+          setCard("btnCardCatenaccio", "🛡️ Bê Tông Catenaccio", "30%", "Giảm 80% độ nguy hiểm đòn tấn công đối thủ (15 phút).");
+          setCard("btnCardFergie", "🔥 Bàn Tay Vàng Fergie", "50% (Phút 70+)", "Tấn công quật khởi, siêu tăng sát thương dứt điểm cuối trận!");
+        }
+
+        const fergieUnlockMin = sport === "basketball" ? 34 : (sport === "esports" ? 20 : 70);
+
+        this.activeEngine.onTick = (eng) => {
+          if (clockEl) clockEl.innerText = `${eng.minute}'`;
+          if (scoreEl) scoreEl.innerText = `${eng.homeScore} - ${eng.awayScore}`;
+          const xgEl = document.getElementById("liveMatchXG");
+          if (xgEl) {
+            if (sport === "basketball") xgEl.innerText = `Hiệu suất FG: ${eng.homeXG.toFixed(0)}% - ${eng.awayXG.toFixed(0)}%`;
+            else if (sport === "esports") xgEl.innerText = `Tổng Vàng: ${eng.homeXG.toFixed(1)}k - ${eng.awayXG.toFixed(1)}k`;
+            else xgEl.innerText = `xG: ${eng.homeXG.toFixed(2)} - ${eng.awayXG.toFixed(2)}`;
+          }
+
+          // Cập nhật Thanh Hưng Phấn Chiến Thuật
+          const momText = document.getElementById("liveMomentumText");
+          const momFill = document.getElementById("liveMomentumFill");
+          if (momText) momText.innerText = `${Math.round(eng.momentum)}%`;
+          if (momFill) momFill.style.width = `${Math.min(100, Math.max(0, eng.momentum))}%`;
+
+          // Bật/tắt nút thẻ theo lượng Hưng phấn và phút thi đấu
+          const btnTiki = document.getElementById("btnCardTikitaka");
+          const btnGegen = document.getElementById("btnCardGegenpress");
+          const btnCate = document.getElementById("btnCardCatenaccio");
+          const btnFerg = document.getElementById("btnCardFergie");
+
+          if (btnTiki) btnTiki.disabled = eng.momentum < 35;
+          if (btnGegen) btnGegen.disabled = eng.momentum < 40;
+          if (btnCate) btnCate.disabled = eng.momentum < 30;
+          if (btnFerg) btnFerg.disabled = eng.momentum < 50 || eng.minute < fergieUnlockMin;
+        };
+
+        this.activeEngine.onHalftime = (eng) => {
+          const modal = document.getElementById("halfTimeModal");
+          const titleEl = document.getElementById("halfTimeModalTitle");
+          const summary = document.getElementById("halfTimeScoreSummary");
+          if (titleEl) {
+            if (sport === "basketball") titleEl.innerText = "PHÒNG THAY ĐỒ GIỜ NGHỈ (24' - HẾT HIỆP 2)";
+            else if (sport === "esports") titleEl.innerText = "CHIẾN THUẬT GIỮA TRẬN (18' - TRƯỚC PHA BARON)";
+            else titleEl.innerText = "PHÒNG THAY ĐỒ GIỜ NGHỈ GIỮA HIỆP (45')";
+          }
+          if (summary) summary.innerText = `Tỉ số hiện tại: ${eng.homeClub.name} ${eng.homeScore} - ${eng.awayScore} ${eng.awayClub.name}. Hãy đưa ra chỉ đạo cho giai đoạn tiếp theo!`;
+          if (modal) modal.style.display = "flex";
+        };
+
+        this.activeEngine.onEvent = (evt) => {
+          if (!feedEl) return;
+          const item = document.createElement("div");
+          item.style.padding = "8px 12px";
+          item.style.background = "#121721";
+          item.style.borderRadius = "6px";
+          item.style.fontSize = "13px";
+          item.style.borderLeft = evt.type === "goal" ? "3px solid var(--accent-gold)" : "3px solid var(--accent-blue)";
+          item.innerText = evt.text;
+          feedEl.insertBefore(item, feedEl.firstChild);
+        };
+
+        this.activeEngine.onFinish = (result) => {
+          this.showPostMatchReport(result);
+        };
+
+        this.hideAllViews();
+        const matchView = document.getElementById("view-match");
+        if (matchView) matchView.style.display = "block";
+        this.activeEngine.start();
+      }
+
+      sendTouchlineShout(type) {
+        if (this.activeEngine) this.activeEngine.touchlineShout(type);
+      }
+
+      togglePauseMatch() {
+        if (!this.activeEngine) return;
+        const btn = document.getElementById("btnMatchPause");
+        if (this.activeEngine.isPaused) {
+          this.activeEngine.resume();
+          if (btn) btn.innerText = "⏸ Tạm Dừng";
+        } else {
+          this.activeEngine.pause();
+          if (btn) btn.innerText = "▶ Tiếp Tục";
+        }
+      }
+
+      setMatchSpeed(mult, btn) {
+        if (!this.activeEngine) return;
+        const baseSpeed = (kaiserGame.state?.sport === "esports") ? 65 : (kaiserGame.state?.sport === "basketball" ? 55 : 45);
+        this.activeEngine.setSpeed(Math.max(8, Math.round(baseSpeed / mult)));
+        ["btnSpeed1x", "btnSpeed2x", "btnSpeed4x"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove("primary-gold");
+        });
+        if (btn) btn.classList.add("primary-gold");
+      }
+
+      selectDraftBan(ban, btn) {
+        this.draftBanChoice = ban;
+        ["draftBan1", "draftBan2", "draftBan3"].forEach(id => document.getElementById(id)?.classList.remove("primary-gold"));
+        if (btn) btn.classList.add("primary-gold");
+      }
+
+      selectDraftComp(comp, btn) {
+        this.draftCompChoice = comp;
+        ["draftComp1", "draftComp2", "draftComp3"].forEach(id => document.getElementById(id)?.classList.remove("primary-gold"));
+        if (btn) btn.classList.add("primary-gold");
+      }
+
+      confirmEsportsDraft() {
+        const draftModal = document.getElementById("esportsDraftModal");
+        if (draftModal) draftModal.style.display = "none";
+        this._esportsDraftConfirmed = true;
+        this.startLiveMatchDay();
+      }
+
+      useTacticalCard(cardType) {
+        if (!this.activeEngine) return;
+        const res = this.activeEngine.activateTacticalCard(cardType);
+        if (!res.success) alert(res.msg);
+      }
+
+      submitHalfTimeTalk(talkType) {
+        const modal = document.getElementById("halfTimeModal");
+        if (modal) modal.style.display = "none";
+        if (this.activeEngine) {
+          this.activeEngine.applyHalfTimeTalk(talkType);
+        }
+      }
+
+      instantEndLiveMatch() {
+        if (this.activeEngine) {
+          this.activeEngine.simulateInstant();
+        }
+      }
+
+      instantSimCurrentMatch() {
+        const userMatch = kaiserGame.getUserMatch();
+        if (!userMatch) {
+          alert("Tuần này đội bóng không có lịch thi đấu hoặc vòng đấu đã kết thúc!");
+          return;
+        }
+        const home = kaiserGame.getClub(userMatch.homeId);
+        const away = kaiserGame.getClub(userMatch.awayId);
+        if (!home || !away) return;
+        const sport = kaiserGame.state?.sport || "football";
+        const engine = sport === "basketball"
+          ? new BasketballMatchEngine(home, away, null)
+          : sport === "esports"
+            ? new EsportsMatchEngine(home, away, null)
+            : new KaiserMatchEngine(home, away, null);
+        const res = engine.simulateInstant();
+        this.showPostMatchReport(res);
+      }
+
+      showPostMatchReport(result) {
+        this.cachedMatchResult = result;
+        const scoreEl = document.getElementById("postFinalScore");
+        const xgEl = document.getElementById("postFinalXG");
+        const motmNameEl = document.getElementById("postMotmName");
+        const motmRateEl = document.getElementById("postMotmRating");
+        const sport = kaiserGame.state?.sport || "football";
+
+        if (scoreEl) scoreEl.innerText = `${result.homeScore} - ${result.awayScore}`;
+        if (xgEl) {
+          if (sport === "basketball") xgEl.innerText = `Hiệu suất ném FG%: ${result.homeXG.toFixed(1)}% - ${result.awayXG.toFixed(1)}%`;
+          else if (sport === "esports") xgEl.innerText = `Tổng Vàng (Gold): ${result.homeXG.toFixed(1)}k - ${result.awayXG.toFixed(1)}k`;
+          else xgEl.innerText = `Bàn thắng kỳ vọng xG: ${result.homeXG.toFixed(2)} - ${result.awayXG.toFixed(2)}`;
+        }
+        const userMatch = kaiserGame.getUserMatch();
+        const homeClub = userMatch ? kaiserGame.getClub(userMatch.homeId) : kaiserGame.getUserClub();
+        const awayClub = userMatch ? kaiserGame.getClub(userMatch.awayId) : null;
+        const allPlayers = [...(homeClub?.players || []), ...(awayClub?.players || [])];
+
+        let motmPlayer = result.motm;
+        if (!motmPlayer && allPlayers.length > 0 && result.ratings) {
+          let bestId = null, bestRate = -1;
+          allPlayers.forEach(p => {
+            const r = result.ratings[p.id] || 6.5;
+            if (r > bestRate) { bestRate = r; bestId = p.id; }
+          });
+          motmPlayer = allPlayers.find(p => p.id === bestId) || allPlayers[0];
+        }
+        if (motmPlayer && motmNameEl && motmRateEl) {
+          motmNameEl.innerText = `${motmPlayer.name} ⭐`;
+          motmRateEl.innerText = `${((result.ratings && result.ratings[motmPlayer.id]) || 8.6).toFixed(1)} / 10`;
+        }
+
+        const boxEl = document.getElementById("postMatchBoxScore");
+        if (boxEl && homeClub) {
+          const starterCount = (sport === "basketball" || sport === "esports") ? 5 : 11;
+          const topList = (homeClub.players || []).slice(0, starterCount).map(p => {
+            const rating = ((result.ratings && result.ratings[p.id]) || 7.0).toFixed(1);
+            const statCol = sport === "basketball"
+              ? `${Math.round(8 + Math.random() * 18)} pts`
+              : sport === "esports"
+                ? `${Math.floor(Math.random() * 6)}/${Math.floor(Math.random() * 4)}/${Math.floor(2 + Math.random() * 9)} KDA`
+                : `${(result.homeStats?.scorers || []).filter(s => s.name === p.name).length} bàn`;
+            return `<tr><td style="font-weight:700;">${p.name}</td><td><span class="badge-pos pos-${p.pos || 'MF'}">${p.pos}</span></td><td>${statCol}</td><td style="text-align:right; color:var(--accent-gold); font-weight:800;">${rating}</td></tr>`;
+          }).join("");
+          const statHeader = sport === "basketball" ? "Điểm" : (sport === "esports" ? "KDA" : "Ghi bàn");
+          boxEl.innerHTML = `
+            <div style="background:#0F1522; border:1px solid var(--border-color); border-radius:10px; padding:14px;">
+              <div style="font-weight:900; font-size:13px; color:var(--accent-gold); margin-bottom:10px;">📊 BẢNG THỐNG KÊ CHI TIẾT (BOX SCORE) - ${homeClub.name}</div>
+              <table class="kaiser-table" style="font-size:12px;">
+                <thead><tr><th>Cầu Thủ</th><th>Vị Trí</th><th>${statHeader}</th><th style="text-align:right;">Điểm Chấm</th></tr></thead>
+                <tbody>${topList}</tbody>
+              </table>
+            </div>`;
+        }
+        this.hideAllViews();
+        const postView = document.getElementById("view-post-match");
+        if (postView) postView.style.display = "block";
+      }
+
+      closePostMatchReport() {
+        if (this.cachedMatchResult) {
+          kaiserGame.processMatchResult(this.cachedMatchResult);
+          this.cachedMatchResult = null;
+        }
+        this.showDashboard();
+      }
+
+      // SỬA TRIỆT ĐỂ: Không dùng vòng lặp while đồng bộ gây treo trình duyệt
+      simulateSeasonRemaining() {
+        if (this.isSimulatingSeason) return;
+        if (!confirm("Bạn có chắc muốn tự động mô phỏng liên tiếp tới hết mùa giải?")) return;
+
+        this.isSimulatingSeason = true;
+        const targetSeason = kaiserGame.state.season;
+
+        const stepSim = () => {
+          // Điều kiện dừng: đã sang mùa giải mới hoặc đã hoàn thành hết số vòng
+          if (
+            !kaiserGame.state ||
+            kaiserGame.state.season > targetSeason ||
+            kaiserGame.state.gameweek > kaiserGame.state.maxGameweeks
+          ) {
+            this.isSimulatingSeason = false;
+            this.showDashboard();
+            alert("Đã hoàn tất mô phỏng tới hết mùa giải!");
+            return;
+          }
+
+          const m = kaiserGame.getUserMatch();
+          if (m && !m.played) {
+            const h = kaiserGame.getClub(m.homeId);
+            const a = kaiserGame.getClub(m.awayId);
+            if (h && a) {
+              const eng = new KaiserMatchEngine(h, a, null);
+              const res = eng.simulateInstant();
+              kaiserGame.processMatchResult(res);
+            } else {
+              kaiserGame.processMatchResult({ homeScore: 1, awayScore: 0 });
+            }
+          } else {
+            // Trường hợp đội được nghỉ hoặc trận đã đấu xong
+            kaiserGame.simulateAiRemainingMatches();
+            if (kaiserGame.state.gameweek < kaiserGame.state.maxGameweeks) {
+              kaiserGame.state.gameweek++;
+              kaiserGame.save();
+            } else {
+              kaiserGame.finishSeason();
+            }
+          }
+
+          // Cập nhật giao diện mượt mà theo từng vòng
+          this.renderTimelineStrip();
+
+          // Tiếp tục vòng tiếp theo mà không làm nghẽn UI main thread
+          setTimeout(stepSim, 30);
+        };
+
+        stepSim();
+      }
+
+      // --- SEASON & TABLE ---
+      renderSeason() {
+        if (!kaiserGame.state || !kaiserGame.state.standings) return;
+        const sorted = Object.values(kaiserGame.state.standings)
+          .filter(st => kaiserGame.getClub(st.clubId))
+          .sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+        const tbody = document.querySelector("#fullLeagueTable tbody");
+        if (tbody) {
+          tbody.innerHTML = sorted.map((st, i) => {
+            const c = kaiserGame.getClub(st.clubId);
+            const isUser = c ? c.id === kaiserGame.state.userClubId : false;
+            const isUcl = i < 4;
+            const isRel = i >= sorted.length - 3;
+            return `
+              <tr style="${isUser ? 'background:rgba(229,169,60,0.18); font-weight:800;' : ''}">
+                <td style="font-weight:900; color:${isUcl ? 'var(--accent-green)' : isRel ? 'var(--accent-red)' : 'var(--text-muted)'};">${i + 1}</td>
+                <td style="font-weight:800;">${c ? c.name : 'CLB'}</td>
+                <td>${st.played}</td>
+                <td>${st.won}</td>
+                <td>${st.drawn}</td>
+                <td>${st.lost}</td>
+                <td>${st.gf}</td>
+                <td>${st.ga}</td>
+                <td>${st.gd > 0 ? '+' + st.gd : st.gd}</td>
+                <td style="color:var(--accent-gold); font-weight:900; font-size:14px;">${st.pts}</td>
+              </tr>
+            `;
+          }).join("");
+        }
+
+        // Cập nhật nhà tài trợ
+        const sponsor = kaiserGame.state.activeSponsor || (KAISER_DATA.sponsors ? KAISER_DATA.sponsors[0] : null);
+        const sNameEl = document.getElementById("sponsorName");
+        const sWeeklyEl = document.getElementById("sponsorWeekly");
+        if (sNameEl && sponsor) sNameEl.innerText = sponsor.name;
+        if (sWeeklyEl && sponsor) sWeeklyEl.innerText = `+$${(sponsor.weekly || 1500000).toLocaleString()} / tuần`;
+
+        // Cập nhật cấp cơ sở vật chất
+        const fac = kaiserGame.state.facilities || { stadiumLevel: 4, trainingLevel: 3, youthLevel: 3 };
+        const fStad = document.getElementById("facStadiumText");
+        const fTrain = document.getElementById("facTrainingText");
+        const fYouth = document.getElementById("facYouthText");
+        if (fStad) fStad.innerText = `Sân vận động (Cấp ${fac.stadiumLevel || 4})`;
+        if (fTrain) fTrain.innerText = `Trung tâm huấn luyện (Cấp ${fac.trainingLevel || 3})`;
+        if (fYouth) fYouth.innerText = `Học viện đào tạo trẻ (Cấp ${fac.youthLevel || 3})`;
+
+        // Bảng Vua Phá Lưới / Ghi Điểm / Hạ Gục
+        const gbTitle = document.getElementById("goldenBootTitle");
+        if (gbTitle) {
+          const sp = kaiserGame.state.sport || "football";
+          gbTitle.innerText = sp === "basketball" ? "🏀 VUA GHI ĐIỂM GIẢI ĐẤU (SCORING LEADER)" : sp === "esports" ? "🎮 VUA HẠ GỤC GIẢI ĐẤU (KILLS LEADER)" : "🥇 VUA PHÁ LƯỚI GIẢI ĐẤU (GOLDEN BOOT)";
+        }
+        const scorersTbody = document.querySelector("#topScorersTable tbody");
+        if (scorersTbody) {
+          const list = Object.values(kaiserGame.state.topScorers || {}).sort((a, b) => b.goals - a.goals);
+          if (list.length === 0) {
+            scorersTbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:16px;">Chưa có bàn thắng nào được ghi trong mùa giải.</td></tr>`;
+          } else {
+            scorersTbody.innerHTML = list.slice(0, 10).map((sc, i) => `
+              <tr>
+                <td style="font-weight:900; color:${i === 0 ? 'var(--accent-gold)' : 'var(--text-muted)'};">${i + 1}</td>
+                <td style="font-weight:800;">${sc.name} ${i === 0 ? '👑' : ''}</td>
+                <td>${sc.club}</td>
+                <td style="text-align:right; font-weight:900; color:var(--accent-gold);">${sc.goals} ⚽</td>
+              </tr>
+            `).join("");
+          }
+        }
+
+        // Phòng truyền thống HLV
+        const trophyList = document.getElementById("trophyCabinetList");
+        if (trophyList) {
+          const trophies = kaiserGame.state.manager?.trophies || [];
+          if (trophies.length === 0) {
+            trophyList.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:10px; background:#101726; border-radius:6px;">Chưa có danh hiệu nào. Hãy dẫn dắt CLB vô địch mùa giải này!</div>`;
+          } else {
+            trophyList.innerHTML = trophies.map(tr => `
+              <div style="background:#101726; border:1px solid var(--accent-gold); padding:12px; border-radius:8px; display:flex; align-items:center; gap:12px;">
+                <div style="font-size:28px;">🏆</div>
+                <div>
+                  <div style="font-weight:900; color:var(--accent-gold);">${tr.title}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">Mùa giải ${tr.season}</div>
+                </div>
+              </div>
+            `).join("");
+          }
+        }
+      }
+
+      // --- TRANSFERS MARKET HUB ---
+      switchTransferTab(tab) {
+        this.currentTransferTab = tab;
+        document.querySelectorAll(".transfer-subnav-btn").forEach(btn => btn.classList.remove("active"));
+        const activeBtn = document.getElementById(tab === "free" ? "btnTabFree" : tab === "scout" ? "btnTabScout" : tab === "sell" ? "btnTabSell" : "btnTabHist");
+        if (activeBtn) activeBtn.classList.add("active");
+
+        const clubFilter = document.getElementById("transferClubFilter");
+        if (clubFilter) {
+          if (tab === "scout") {
+            clubFilter.style.display = "inline-block";
+            const userClub = kaiserGame.getUserClub();
+            const otherClubs = (kaiserGame.state?.clubs || []).filter(c => !userClub || c.id !== userClub.id);
+            clubFilter.innerHTML = `<option value="ALL">Tất cả CLB (${otherClubs.length})</option>` +
+              otherClubs.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+          } else {
+            clubFilter.style.display = "none";
+          }
+        }
+
+        const filterCard = document.getElementById("transferFiltersCard");
+        if (filterCard) filterCard.style.display = tab === "hist" ? "none" : "block";
+
+        this.renderTransfers();
+      }
+
+      filterTransfers() {
+        const searchInput = document.getElementById("transferSearchInput");
+        const posFilter = document.getElementById("transferPosFilter");
+        const clubFilter = document.getElementById("transferClubFilter");
+
+        this.transferSearchQuery = (searchInput?.value || "").trim().toLowerCase();
+        this.transferPosFilter = posFilter?.value || "ALL";
+        this.transferClubFilter = clubFilter?.value || "ALL";
+
+        this.renderTransfers();
+      }
+
+      renderTransfers() {
+        const container = document.getElementById("transferListContainer");
+        if (!container || !kaiserGame.state) return;
+        const userClub = kaiserGame.getUserClub();
+        const tab = this.currentTransferTab || "free";
+
+        const matchesQuery = (p) => {
+          if (!this.transferSearchQuery) return true;
+          return (p.name || "").toLowerCase().includes(this.transferSearchQuery);
+        };
+
+        const matchesPos = (p) => {
+          if (this.transferPosFilter === "ALL") return true;
+          return p.pos === this.transferPosFilter;
+        };
+
+        if (tab === "free") {
+          const list = (kaiserGame.state.freeAgents || []).filter(p => matchesQuery(p) && matchesPos(p));
+          if (list.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">Không có cầu thủ tự do nào phù hợp bộ lọc tìm kiếm.</div>`;
+            return;
+          }
+          container.innerHTML = list.map(p => `
+            <div class="transfer-player-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="badge-pos pos-${p.pos || 'MF'}">${p.pos}</span>
+                <span style="font-size:12px; font-weight:800; color:var(--accent-gold);">TỰ DO ($0 Phí)</span>
+              </div>
+              <h3 style="font-size:17px; margin-bottom:4px;">${p.name}</h3>
+              <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                OVR: <b style="color:var(--accent-gold);">${p.ovr}</b> · Tuổi: <b>${p.age}</b> · Quốc gia: <b>${p.nat}</b>
+              </div>
+              <div style="background:#0D121B; padding:8px; border-radius:6px; font-size:12px; margin-bottom:12px;">
+                Lương yêu cầu: <b style="color:#fff;">$${(p.wage || 0).toLocaleString()} / tuần</b>
+              </div>
+              <button class="btn-kaiser primary-gold" style="font-size:13px; padding:8px;" onclick="app.signFreeAgent('${p.id}')">✍️ Ký Hợp Đồng ($0 Phí)</button>
+            </div>
+          `).join("");
+        } 
+        else if (tab === "scout") {
+          const otherClubs = (kaiserGame.state.clubs || []).filter(c => !userClub || c.id !== userClub.id);
+          const filteredClubs = this.transferClubFilter === "ALL" ? otherClubs : otherClubs.filter(c => c.id === this.transferClubFilter);
+          
+          let playerEntries = [];
+          filteredClubs.forEach(c => {
+            (c.players || []).forEach(p => {
+              if (matchesQuery(p) && matchesPos(p)) {
+                playerEntries.push({ club: c, player: p });
+              }
+            });
+          });
+
+          if (playerEntries.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">Không tìm thấy cầu thủ nào phù hợp tiêu chí.</div>`;
+            return;
+          }
+
+          container.innerHTML = playerEntries.slice(0, 30).map(({ club: c, player: p }) => {
+            const fee = p.val || 10000000;
+            return `
+              <div class="transfer-player-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="badge-pos pos-${p.pos || 'MF'}">${p.pos}</span>
+                  <span style="font-size:11px; color:var(--text-muted);"><b style="color:#fff;">${c.name}</b></span>
+                </div>
+                <h3 style="font-size:17px; margin-bottom:4px;">${p.name}</h3>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                  OVR: <b style="color:var(--accent-gold);">${p.ovr}</b> · Tuổi: <b>${p.age}</b> · Lương: <b>$${(p.wage||0).toLocaleString()}</b>
+                </div>
+                <div style="background:#0D121B; padding:8px; border-radius:6px; font-size:12px; margin-bottom:12px; display:flex; justify-content:space-between;">
+                  <span>Giá chuyển nhượng:</span>
+                  <b style="color:var(--accent-gold);">$${fee.toLocaleString()}</b>
+                </div>
+                <button class="btn-kaiser" style="font-size:13px; padding:8px; border-color:var(--accent-gold); color:var(--accent-gold);" onclick="app.buyPlayer('${c.id}', '${p.id}', ${fee})">💼 Đặt Mua Ngay</button>
+              </div>
+            `;
+          }).join("");
+        }
+        else if (tab === "sell") {
+          const players = (userClub?.players || []).filter(p => matchesQuery(p) && matchesPos(p));
+          if (players.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">Không có cầu thủ nào.</div>`;
+            return;
+          }
+          container.innerHTML = players.map(p => {
+            const sellPrice = p.val || 5000000;
+            return `
+              <div class="transfer-player-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="badge-pos pos-${p.pos || 'MF'}">${p.pos}</span>
+                  <span style="font-size:12px; color:var(--accent-green);">ĐỘI HÌNH BẠN</span>
+                </div>
+                <h3 style="font-size:17px; margin-bottom:4px;">${p.name}</h3>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                  OVR: <b style="color:var(--accent-gold);">${p.ovr}</b> · Tuổi: <b>${p.age}</b> · Thể lực: <b>${Math.round(p.cond ?? 100)}%</b>
+                </div>
+                <div style="background:#0D121B; padding:8px; border-radius:6px; font-size:12px; margin-bottom:12px; display:flex; justify-content:space-between;">
+                  <span>Giá bán thu về:</span>
+                  <b style="color:var(--accent-green);">+$${sellPrice.toLocaleString()}</b>
+                </div>
+                <button class="btn-kaiser red-action" style="font-size:13px; padding:8px;" onclick="app.sellPlayer('${p.id}')">💰 Bán Cầu Thủ Này</button>
+              </div>
+            `;
+          }).join("");
+        }
+        else if (tab === "hist") {
+          const hist = kaiserGame.state.transferHistory || [];
+          container.innerHTML = `
+            <div style="grid-column:1/-1; background:#101622; border:1px solid var(--border-color); border-radius:8px; padding:16px;">
+              <h3 style="font-size:16px; margin-bottom:12px; color:var(--accent-gold);">NHẬT KÝ THỊ TRƯỜNG CHUYỂN NHƯỢNG</h3>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${hist.map(h => `
+                  <div style="background:#161D2B; padding:10px 14px; border-radius:6px; border-left:3px solid var(--accent-gold); display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:13px; font-weight:700;">${h.text}</span>
+                    <span style="font-size:11px; color:var(--text-muted);">${h.date}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      updateHeaderBudget() {
+        const club = kaiserGame.getUserClub();
+        const budgetEl = document.getElementById("topBudgetText");
+        if (budgetEl && club) budgetEl.innerText = `$${Math.round((club.budget || 0) / 1000000)}M`;
+      }
+
+      signFreeAgent(agentId) {
+        const res = kaiserGame.signFreeAgent(agentId);
+        alert(res.msg);
+        if (res.success) {
+          this.updateHeaderBudget();
+          this.renderTransfers();
+        }
+      }
+
+      buyPlayer(sellerClubId, playerId, offerFee) {
+        const res = kaiserGame.buyPlayer(sellerClubId, playerId, offerFee);
+        alert(res.msg);
+        if (res.success) {
+          this.updateHeaderBudget();
+          this.renderTransfers();
+        }
+      }
+
+      sellPlayer(playerId) {
+        if (!confirm("Bạn có chắc chắn muốn bán cầu thủ này để thu tiền về ngân sách?")) return;
+        const res = kaiserGame.sellPlayer(playerId);
+        alert(res.msg);
+        if (res.success) {
+          this.updateHeaderBudget();
+          this.renderTransfers();
+        }
+      }
+
+      // --- ACADEMY & TRAINING ---
+      renderAcademy() {
+        if (!kaiserGame.state) return;
+        const left = kaiserGame.state.trainingSessionsLeft ?? 3;
+        const badge = document.getElementById("academySessionsLeftBadge");
+        if (badge) badge.innerText = `LƯỢT TẬP TUẦN NÀY: ${left} / 3`;
+        this.renderBuildings();
+      }
+
+      renderBuildings() {
+        const grid = document.getElementById("academyBuildingsGrid");
+        if (!grid || !kaiserGame.state) return;
+        const fac = kaiserGame.state.facilities || { stadiumLevel: 4, trainingLevel: 3, youthLevel: 3, medicalLevel: 3, commercialLevel: 3 };
+        const sport = kaiserGame.state.sport || "football";
+
+        const items = [
+          {
+            type: "stadium",
+            icon: sport === "esports" ? "🏟️" : "🏟️",
+            name: sport === "esports" ? "Gaming Arena & Sân Khấu" : (sport === "basketball" ? "Nhà Thi Đấu Arena" : "Sân Vận Động"),
+            lvl: fac.stadiumLevel || 4,
+            cost: "$15M",
+            desc: "+5,000 chỗ ngồi & +$200K thu nhập vé mỗi tuần"
+          },
+          {
+            type: "training",
+            icon: "🏋️",
+            name: sport === "esports" ? "Phòng Tập Scrim & VOD" : (sport === "basketball" ? "Phòng Gym & Ném Rổ" : "Trung Tâm Huấn Luyện"),
+            lvl: fac.trainingLevel || 3,
+            cost: "$10M",
+            desc: "Tăng hiệu quả bài tập & phát triển chỉ số nhanh"
+          },
+          {
+            type: "youth",
+            icon: "🌟",
+            name: sport === "esports" ? "Học Viện Thực Tập Sinh" : "Học Viện Đào Tạo Trẻ",
+            lvl: fac.youthLevel || 3,
+            cost: "$12M",
+            desc: "Tăng tỷ lệ ra lò Wonderkid tiềm năng 95+"
+          },
+          {
+            type: "medical",
+            icon: "🏥",
+            name: sport === "esports" ? "Phòng Y Tế & Tâm Lý" : "Trung Tâm Y Tế",
+            lvl: fac.medicalLevel || 3,
+            cost: "$8M",
+            desc: "Giảm nguy cơ chấn thương & +Hồi phục thể lực"
+          },
+          {
+            type: "commercial",
+            icon: "💼",
+            name: sport === "esports" ? "Studio Stream & Tài Trợ" : "Khu Thương Mại CLB",
+            lvl: fac.commercialLevel || 3,
+            cost: "$10M",
+            desc: "+$350K doanh thu thương mại mỗi tuần"
+          }
+        ];
+
+        grid.innerHTML = items.map(b => `
+          <div class="building-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:22px;">${b.icon}</span>
+                <span class="round-status-badge" style="font-size:11px;">CẤP ${b.lvl} / 10</span>
+              </div>
+              <div style="font-weight:800; font-size:14px; color:#fff; margin-bottom:4px;">${b.name}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">${b.desc}</div>
+              <div class="building-lvl-track"><div class="building-lvl-fill" style="width:${Math.min(100, b.lvl * 10)}%"></div></div>
+            </div>
+            <button class="btn-kaiser primary-gold" style="width:100%; font-size:12px; padding:7px;" ${b.lvl >= 10 ? 'disabled' : ''} onclick="app.upgradeFacility('${b.type}')">
+              ${b.lvl >= 10 ? '✅ ĐÃ ĐẠT TỐI ĐA' : `🔨 Xây Dựng / Nâng Cấp (${b.cost})`}
+            </button>
+          </div>
+        `).join("");
+      }
+
+      executeTraining(type) {
+        const res = kaiserGame.trainSquad(type);
+        alert(res.msg);
+        this.renderAcademy();
+      }
+
+      executePromoteWonderkid() {
+        const res = kaiserGame.promoteYouthWonderkid();
+        alert(res.msg);
+        if (res.success) {
+          this.updateHeaderBudget();
+          this.renderAcademy();
+        }
+      }
+
+      upgradeFacility(type) {
+        const res = kaiserGame.upgradeFacility(type);
+        alert(res.msg);
+        if (res.success) {
+          this.updateHeaderBudget();
+          this.renderAcademy();
+          this.renderSeason();
+        }
+      }
+
+      // --- MEDIA & SOCIAL ---
+      renderMedia() {
+        if (!kaiserGame.state) return;
+        const feed = document.getElementById("socialFeedContainer");
+        if (feed && Array.isArray(kaiserGame.state.socialPosts)) {
+          feed.innerHTML = kaiserGame.state.socialPosts.map(p => `
+            <div style="background:#161D2B; border:1px solid var(--border-color); border-radius:8px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <div><b style="color:var(--accent-blue);">${p.name}</b> <span style="font-size:11px; color:var(--text-muted);">${p.user}</span></div>
+                <span style="font-size:10px; color:var(--text-dim);">${p.time}</span>
+              </div>
+              <div style="font-size:13px; color:#E2E8F0;">${p.text}</div>
+            </div>
+          `).join("");
+        }
+
+        const pressBox = document.getElementById("pressConferenceBox");
+        if (pressBox && Array.isArray(KAISER_DATA.pressQuestions) && KAISER_DATA.pressQuestions.length > 0) {
+          const q = KAISER_DATA.pressQuestions[0];
+          pressBox.innerHTML = `
+            <div style="font-weight:800; font-size:14px; margin-bottom:12px;">Nhà báo hỏi: "${q.question}"</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${q.options.map(opt => `
+                <button class="btn-kaiser" style="text-align:left; font-size:12px; padding:8px 12px;" onclick="alert('Phát biểu họp báo thành công! Tinh thần toàn đội được nâng cao.'); app.switchMainView('dashboard');">${opt.text}</button>
+              `).join("")}
+            </div>
+          `;
+        }
+      }
+
+      // --- EDITOR CHEATS ---
+      cheatMoney(amount) {
+        kaiserGame.cheatMoney(amount);
+        alert(`Đã cộng thành công +$${(amount/1000000)}M vào ngân sách!`);
+        this.showDashboard();
+      }
+
+      cheatFitness() {
+        kaiserGame.cheatFitness();
+        alert("Toàn đội đã hồi phục 100% thể lực!");
+        this.showDashboard();
+      }
+
+      cheatSuperTeam() {
+        kaiserGame.cheatSuperTeam();
+        alert("Kích hoạt Siêu Đội Hình OVR 95 thành công!");
+        this.showDashboard();
+      }
+
+      exportSave() {
+        const json = JSON.stringify(kaiserGame.state, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `kentop_career_save_s${kaiserGame.state.season}_gw${kaiserGame.state.gameweek}.json`;
+        a.click();
+      }
+
+      importSave(input) {
+        const f = input.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (parsed && parsed.clubs && parsed.userClubId) {
+              kaiserGame.state = parsed;
+              kaiserGame.save();
+              alert("Nạp save thành công!");
+              this.showDashboard();
+            } else {
+              alert("File save không đúng định dạng!");
+            }
+          } catch(err) { alert("File save lỗi!"); }
+        };
+        r.readAsText(f);
+      }
+
+      resetAll() {
+        if (confirm("Bạn có chắc chắn muốn xóa dữ liệu và chọn CLB mới?")) {
+          localStorage.removeItem("kaiser_pro_master_save");
+          location.reload();
+        }
+      }
+    }
+
+    const app = new KaiserApp();
+    window.app = app;
+    window.addEventListener("DOMContentLoaded", () => app.init());
+  </script>
+</body>
+</html>
