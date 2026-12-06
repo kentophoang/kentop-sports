@@ -64,19 +64,24 @@ jobs:
             x86_64-linux-android
 
       - name: Setup JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Configure NDK_HOME
+      - name: Configure Android SDK & NDK
         run: |
-          NDK_VER=$(ls -1 "$ANDROID_HOME/ndk" | sort -V | tail -n 1)
-          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VER" >> $GITHUB_ENV
-          echo "Using NDK_HOME=$ANDROID_HOME/ndk/$NDK_VER"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> $GITHUB_ENV
+          SDKMGR=$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)
+          yes | "$SDKMGR" --licenses > /dev/null || true
+          if [ ! -d "$SDK_ROOT/ndk" ] || [ -z "$(ls -A "$SDK_ROOT/ndk")" ]; then
+            "$SDKMGR" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+          fi
+          NDK_VER=$(ls -1 "$SDK_ROOT/ndk" | sort -V | tail -n 1)
+          echo "NDK_HOME=$SDK_ROOT/ndk/$NDK_VER" >> $GITHUB_ENV
+          echo "Using ANDROID_HOME=$SDK_ROOT and NDK_HOME=$SDK_ROOT/ndk/$NDK_VER"
 
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
