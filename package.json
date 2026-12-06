@@ -1,0 +1,13 @@
+{
+  "name": "kentop-sports",
+  "version": "2.4.0",
+  "private": true,
+  "description": "Kentop Sports - Game Quan Ly The Thao Da Bo Mon (Windows & Android via Rust/Tauri v2)",
+  "scripts": {
+    "build:web": "node scripts/copy-web.js",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}
