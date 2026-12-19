@@ -1087,3 +1087,53 @@ main.kaiser-container {
   background: linear-gradient(90deg, var(--accent-gold), #FDE047);
   border-radius: 999px;
 }
+
+/* ---- UI Enhancements ------------------------------------------------------- */
+
+/* Card hover effect */
+.kaiser-card:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+/* Button focus state for accessibility */
+.btn-kaiser:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Timeline step node current */
+.timeline-step-node.current {
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
+}
+
+/* Pills navigation active */
+.kaiser-nav-pill.active {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #000000;
+  font-weight: 900;
+}
+
+/* Hero section background gradient */
+.home-hero-banner {
+  background: linear-gradient(135deg, #111829 0%, #171E31 55%, #1E1914 100%);
+  border: 1px solid var(--border-bright);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Upgrade facility button disabled style */
+.building-lvl-fill + .btn-kaiser.primary-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step-node,
+  .building-lvl-fill {
+    transition: none;
+  }
+}
