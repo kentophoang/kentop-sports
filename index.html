@@ -36,6 +36,7 @@
         <button class="btn-kaiser" style="padding:5px 10px; font-size:12px;" onclick="app.resetAll()">🔄 Đổi Bộ Môn</button>
       </div>
       <button class="btn-kaiser" style="padding:5px 10px; font-size:12px;" onclick="app.toggleSound()" id="soundToggleBtn">🔊 Âm thanh: Bật</button>
+      <button class="btn-kaiser" style="padding:5px 10px; font-size:12px;" onclick="toggleTheme()" id="themeToggleBtn">🌙 Chế độ</button>
       <span style="color:var(--text-dim);">|</span>
       <span style="font-weight:700; color:var(--text-muted);">🇻🇳 VI</span>
     </div>
@@ -771,7 +772,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="badge-pos pos-FW" id="modalPlayerPos">ST</span>
-          <h2 style="font-size:22px;" id="modalPlayerName">Erling Jealand</h2>
+          <h2 style="font-size:22px;" id="modalPlayerName">Erling Haaland</h2>
         </div>
         <button class="btn-kaiser" style="padding:4px 8px; font-size:12px;" onclick="document.getElementById('playerModal').style.display='none'">✕</button>
       </div>
@@ -2491,6 +2492,14 @@
         if (confirm("Bạn có chắc chắn muốn xóa dữ liệu và chọn CLB mới?")) {
           localStorage.removeItem("kaiser_pro_master_save");
           location.reload();
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      localStorage.setItem("theme", isDark ? "light" : "dark");
+      const btn = document.getElementById("themeToggleBtn");
+      btn.innerHTML = isDark ? "☀️ Chế độ" : "🌙 Chế độ";
+    }
         }
       }
     }
@@ -2498,6 +2507,8 @@
     const app = new KaiserApp();
     window.app = app;
     window.addEventListener("DOMContentLoaded", () => app.init());
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
   </script>
 </body>
 </html>

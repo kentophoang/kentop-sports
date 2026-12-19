@@ -62,7 +62,7 @@ const KAISER_DATA = {
       wageBudget: 4000000,
       reputation: 85,
       power: { ovr: 88, att: 92, mid: 90, def: 87 },
-      keyPlayer: "Erling Jealand",
+      keyPlayer: "Erling Haaland",
       infra: { stadium: 4, training: 4, youth: 4, medical: 4, commercial: 4 },
       players: [
         { id: "mci_1", num: 1, name: "Thủ môn 1 (GK)", pos: "GK", role: "GK", ovr: 88, pot: 91, age: 28, nat: "EN", wage: 193600, val: 79200000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 82, sho: 76, pas: 83, dri: 86, def: 92, phy: 87 } },
@@ -74,7 +74,7 @@ const KAISER_DATA = {
         { id: "mci_7", num: 8, name: "Tiền vệ trung tâm 1 (MF)", pos: "MF", role: "CM", ovr: 88, pot: 91, age: 20, nat: "NL", wage: 193600, val: 79200000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 85, sho: 76, pas: 91, dri: 88, def: 68, phy: 87 } },
         { id: "mci_8", num: 10, name: "Tiền vệ công (MF)", pos: "MF", role: "AM", ovr: 86, pot: 89, age: 31, nat: "ES", wage: 189200, val: 77400000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 82, sho: 74, pas: 89, dri: 86, def: 66, phy: 87 } },
         { id: "mci_9", num: 11, name: "Tiền đạo cánh trái (FW)", pos: "FW", role: "LW", ovr: 88, pot: 91, age: 22, nat: "PT", wage: 193600, val: 79200000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 85, sho: 91, pas: 83, dri: 88, def: 68, phy: 92 } },
-        { id: "mci_10", num: 9, name: "Erling Jealand", pos: "FW", role: "ST", ovr: 92, pot: 95, age: 20, nat: "DE", wage: 202400, val: 82800000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 95, sho: 95, pas: 87, dri: 95, def: 72, phy: 94 } },
+        { id: "mci_10", num: 9, name: "Erling Haaland", pos: "FW", role: "ST", ovr: 92, pot: 95, age: 20, nat: "DE", wage: 202400, val: 82800000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 95, sho: 95, pas: 87, dri: 95, def: 72, phy: 94 } },
         { id: "mci_11", num: 7, name: "Tiền đạo cánh phải (FW)", pos: "FW", role: "RW", ovr: 88, pot: 91, age: 31, nat: "PT", wage: 193600, val: 79200000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 93, sho: 91, pas: 83, dri: 93, def: 68, phy: 83 } },
         { id: "mci_12", num: 12, name: "Thủ môn dự bị (GK)", pos: "GK", role: "GK", ovr: 85, pot: 88, age: 24, nat: "ES", wage: 187000, val: 76500000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 91, sho: 73, pas: 80, dri: 81, def: 89, phy: 87 } },
         { id: "mci_13", num: 14, name: "Hậu vệ dự bị (DF)", pos: "DF", role: "CB", ovr: 85, pot: 88, age: 26, nat: "DE", wage: 187000, val: 76500000, cond: 100, mor: "high", form: [8, 8, 7, 8, 8], traits: ["speedster"], att: { pac: 84, sho: 73, pas: 80, dri: 89, def: 89, phy: 82 } },
